@@ -1,0 +1,816 @@
+version 3
+run ALOHA-0-20261207-16:29:37-17572
+attr configname ALOHA
+attr datetime 20261207-16:29:37
+attr datetimef 20261207-162937
+attr experiment ALOHA
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network VeinsResearchScenario
+attr processid 17572
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config image-path ../../images
+config **.scalar-recording true
+config extends CSMA_DataCollection
+config *.node[*].nicType "\"NicAloha\""
+config *.rsu[*].nicType "\"NicAloha\""
+config *.node[*].nic.alohaMac.txPower 20mW
+config *.rsu[*].nic.alohaMac.txPower 20mW
+config *.node[*].nic.alohaMac.headerLength 0bit
+config *.rsu[*].nic.alohaMac.headerLength 0bit
+config **.nic.phy80211p.minPowerLevel -110dBm
+config **.nic.phy80211p.useNoiseFloor true
+config **.nic.phy80211p.noiseFloor -98dBm
+config **.nic.phy80211p.usePropagationDelay true
+config sim-time-limit 200s
+config **.scalar-recording true
+config **.vector-recording true
+config record-eventlog true
+config extends Default
+config sim-time-limit 200s
+config **.scalar-recording true
+config **.vector-recording true
+config record-eventlog true
+config cmdenv-express-mode true
+config cmdenv-autoflush true
+config cmdenv-status-frequency 1s
+config **.cmdenv-log-level info
+config image-path ../../images
+config network VeinsResearchScenario
+config debug-on-errors true
+config print-undisposed true
+config sim-time-limit 200s
+config **.scalar-recording true
+config **.vector-recording true
+config record-eventlog true
+config *.playgroundSizeX 2500m
+config *.playgroundSizeY 2500m
+config *.playgroundSizeZ 50m
+config *.annotations.draw true
+config *.obstacles.obstacles "xmldoc(\"config.xml\", \"//AnalogueModel[@type='SimpleObstacleShadowing']/obstacles\")"
+config *.manager.updateInterval 1s
+config *.manager.host "\"localhost\""
+config *.manager.port 9999
+config *.manager.autoShutdown true
+config *.manager.launchConfig "xmldoc(\"erlangen.launchd.xml\")"
+config *.manager.trafficLightModuleType "\"org.car2x.veins.nodes.TrafficLight\""
+config *.tls[*].mobility.x 0
+config *.tls[*].mobility.y 0
+config *.tls[*].mobility.z 3
+config *.tls[*].applType "\"org.car2x.veins.modules.application.traci.TraCIDemoTrafficLightApp\""
+config *.tls[*].logicType "\"org.car2x.veins.modules.world.traci.trafficLight.logics.TraCITrafficLightSimpleLogic\""
+config *.rsu[0].mobility.x 2000
+config *.rsu[0].mobility.y 2000
+config *.rsu[0].mobility.z 3
+config *.rsu[*].applType "\"TraCIDemoRSU11p\""
+config *.rsu[*].appl.headerLength "80 bit"
+config *.rsu[*].appl.sendBeacons false
+config *.rsu[*].appl.dataOnSch false
+config *.rsu[*].appl.beaconInterval 1s
+config *.rsu[*].appl.beaconUserPriority 7
+config *.rsu[*].appl.dataUserPriority 5
+config *.rsu[*].nic.phy80211p.antennaOffsetZ "0 m"
+config *.connectionManager.sendDirect true
+config *.connectionManager.maxInterfDist 2600m
+config *.connectionManager.drawMaxIntfDist false
+config **.nic.mac1609_4.useServiceChannel false
+config **.nic.mac1609_4.txPower 20mW
+config **.nic.mac1609_4.bitrate 6Mbps
+config **.nic.phy80211p.minPowerLevel -110dBm
+config **.nic.phy80211p.useNoiseFloor true
+config **.nic.phy80211p.noiseFloor -98dBm
+config **.nic.phy80211p.decider "xmldoc(\"config.xml\")"
+config **.nic.phy80211p.analogueModels "xmldoc(\"config.xml\")"
+config **.nic.phy80211p.usePropagationDelay true
+config **.nic.phy80211p.antenna "xmldoc(\"antenna.xml\", \"/root/Antenna[@id='monopole']\")"
+config *.node[*].applType "\"TraCIDemo11p\""
+config *.node[*].appl.headerLength "80 bit"
+config *.node[*].appl.sendBeacons false
+config *.node[*].appl.dataOnSch false
+config *.node[*].appl.beaconInterval 1s
+config *.node[*].veinsmobility.x 0
+config *.node[*].veinsmobility.y 0
+config *.node[*].veinsmobility.z 0
+config *.node[*].veinsmobility.setHostSpeed false
+config *.node[*].nic.phy80211p.antennaOffsetY "0 m"
+config *.node[*].nic.phy80211p.antennaOffsetZ "1.895 m"
+config *.node[*0].veinsmobility.accidentCount 1
+config *.node[*0].veinsmobility.accidentStart 73s
+config *.node[*0].veinsmobility.accidentDuration 50s
+
+par VeinsResearchScenario.obstacles typename "\"org.car2x.veins.modules.obstacle.ObstacleControl\""
+par VeinsResearchScenario.obstacles obstacles "xml('<obstacles>\\n  <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n</obstacles>\\n')"
+par VeinsResearchScenario.obstacles gridCellSize 250
+par VeinsResearchScenario.annotations typename "\"org.car2x.veins.modules.world.annotations.AnnotationManager\""
+par VeinsResearchScenario.annotations draw true
+par VeinsResearchScenario.annotations annotations "xml('<annotations/>\\n')"
+par VeinsResearchScenario.connectionManager typename "\"org.car2x.veins.base.connectionManager.ConnectionManager\""
+par VeinsResearchScenario.connectionManager sendDirect true
+par VeinsResearchScenario.connectionManager maxInterfDist 2600m
+attr unit m
+par VeinsResearchScenario.connectionManager drawMaxIntfDist false
+par VeinsResearchScenario.world typename "\"org.car2x.veins.base.modules.BaseWorldUtility\""
+par VeinsResearchScenario.world playgroundSizeX 2500m
+attr unit m
+par VeinsResearchScenario.world playgroundSizeY 2500m
+attr unit m
+par VeinsResearchScenario.world playgroundSizeZ 50m
+attr unit m
+par VeinsResearchScenario.world useTorus false
+par VeinsResearchScenario.world use2D false
+par VeinsResearchScenario.manager typename "\"org.car2x.veins.modules.mobility.traci.TraCIScenarioManagerLaunchd\""
+par VeinsResearchScenario.manager connectAt 0s
+attr unit s
+par VeinsResearchScenario.manager firstStepAt -1s
+attr unit s
+par VeinsResearchScenario.manager updateInterval 1s
+attr unit s
+par VeinsResearchScenario.manager moduleType "\"org.car2x.veins.nodes.Car\""
+par VeinsResearchScenario.manager moduleName "\"node\""
+par VeinsResearchScenario.manager moduleDisplayString "\"*='i=veins/node/car;is=vs'\""
+par VeinsResearchScenario.manager trafficLightModuleType "\"org.car2x.veins.nodes.TrafficLight\""
+par VeinsResearchScenario.manager trafficLightModuleName "\"tls\""
+par VeinsResearchScenario.manager trafficLightFilter "\"\""
+par VeinsResearchScenario.manager trafficLightModuleDisplayString "\"i=veins/node/trafficlight;is=vs\""
+par VeinsResearchScenario.manager host "\"localhost\""
+par VeinsResearchScenario.manager port 9999
+par VeinsResearchScenario.manager seed -1
+par VeinsResearchScenario.manager autoShutdown true
+par VeinsResearchScenario.manager margin 25
+par VeinsResearchScenario.manager roiRoads "\"\""
+par VeinsResearchScenario.manager roiRects "\"\""
+par VeinsResearchScenario.manager penetrationRate 1
+par VeinsResearchScenario.manager ignoreGuiCommands false
+par VeinsResearchScenario.manager order -1
+par VeinsResearchScenario.manager ignoreUnknownSubscriptionResults false
+par VeinsResearchScenario.manager launchConfig "xml('<launch>\\n  <copy file=\"erlangen.net.xml\"/>\\n  <copy file=\"erlangen.rou.xml\"/>\\n  <copy file=\"erlangen.poly.xml\"/>\\n  <copy file=\"erlangen.sumo.cfg\" type=\"config\"/>\\n  <basedir path=\"D:/TO_LET/sd2-project/veins-5.3.1/examples/veins-research/\"/>\\n  <seed value=\"0\"/>\\n</launch>\\n')"
+scalar VeinsResearchScenario.manager roiArea 0
+par VeinsResearchScenario.roadsCanvasVisualizer typename "\"org.car2x.veins.visualizer.roads.RoadsCanvasVisualizer\""
+par VeinsResearchScenario.roadsCanvasVisualizer enabled true
+par VeinsResearchScenario.roadsCanvasVisualizer lineZIndex -1
+par VeinsResearchScenario.roadsCanvasVisualizer lineColor "\"firebrick4\""
+par VeinsResearchScenario.roadsCanvasVisualizer lineWidth 1
+par VeinsResearchScenario.roadsCanvasVisualizer lineWidthZoom false
+par VeinsResearchScenario.node[0].appl typename "\"org.car2x.veins.modules.application.traci.TraCIDemo11p\""
+par VeinsResearchScenario.node[0].appl headerLength 80bit
+attr unit bit
+par VeinsResearchScenario.node[0].appl sendBeacons false
+par VeinsResearchScenario.node[0].appl beaconLengthBits 256bit
+attr unit bit
+par VeinsResearchScenario.node[0].appl beaconUserPriority 7
+par VeinsResearchScenario.node[0].appl beaconInterval 1s
+attr unit s
+par VeinsResearchScenario.node[0].appl dataLengthBits 1024bit
+attr unit bit
+par VeinsResearchScenario.node[0].appl dataOnSch false
+par VeinsResearchScenario.node[0].appl dataUserPriority 7
+par VeinsResearchScenario.node[0].appl avoidBeaconSynchronization true
+par VeinsResearchScenario.node[0].appl sendWSA false
+par VeinsResearchScenario.node[0].appl wsaLengthBits 250bit
+attr unit bit
+par VeinsResearchScenario.node[0].appl wsaInterval 1s
+attr unit s
+scalar VeinsResearchScenario.node[0].appl generatedWSMs 1
+scalar VeinsResearchScenario.node[0].appl receivedWSMs 0
+scalar VeinsResearchScenario.node[0].appl generatedBSMs 0
+scalar VeinsResearchScenario.node[0].appl receivedBSMs 0
+scalar VeinsResearchScenario.node[0].appl generatedWSAs 0
+scalar VeinsResearchScenario.node[0].appl receivedWSAs 0
+par VeinsResearchScenario.node[0].nic.phy80211p typename "\"org.car2x.veins.modules.phy.PhyLayer80211p\""
+par VeinsResearchScenario.node[0].nic.phy80211p recordStats false
+par VeinsResearchScenario.node[0].nic.phy80211p usePropagationDelay true
+par VeinsResearchScenario.node[0].nic.phy80211p noiseFloor -98dBm
+attr unit dBm
+par VeinsResearchScenario.node[0].nic.phy80211p useNoiseFloor true
+par VeinsResearchScenario.node[0].nic.phy80211p antenna "xml('<Antenna id=\"monopole\" type=\"SampledAntenna1D\">\\n  <parameter name=\"samples\" type=\"string\" value=\"-0.888 -0.942 -1.109 -1.29 -1.543 -1.717 -1.898 -1.902 -1.979 -2.018 -2.18 -2.336 -2.354 -2.287 -2.181 -2.008 -1.837 -1.667 -1.538 -1.553 -1.687 -1.819 -1.921 -1.977 -1.902 -1.768 -1.672 -1.741 -1.888 -2.167 -2.304 -2.326 -2.114 -1.838 -1.53 -1.36 -1.275 -1.331 -1.524 -1.759 -2.046 -2.212 -2.251 -2.04 -1.732 -1.519 -1.476 -1.579 -1.713 -1.775 -1.73 -1.585 -1.423 -1.339 -1.263 -1.433 -1.62 -1.857 -1.973 -2.059 -2.114 -2.097 -1.991 -1.95 -1.865 -1.865 -1.736 -1.606 -1.371 -1.17 -0.986 -0.893\"/>\\n</Antenna>\\n')"
+par VeinsResearchScenario.node[0].nic.phy80211p antennaOffsetX 0m
+attr unit m
+par VeinsResearchScenario.node[0].nic.phy80211p antennaOffsetY 0m
+attr unit m
+par VeinsResearchScenario.node[0].nic.phy80211p antennaOffsetZ 1.895m
+attr unit m
+par VeinsResearchScenario.node[0].nic.phy80211p antennaOffsetYaw 0rad
+attr unit rad
+par VeinsResearchScenario.node[0].nic.phy80211p analogueModels "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[0].nic.phy80211p decider "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[0].nic.phy80211p minPowerLevel -110dBm
+attr unit dBm
+par VeinsResearchScenario.node[0].nic.phy80211p timeRXToTX 0s
+attr unit s
+par VeinsResearchScenario.node[0].nic.phy80211p timeRXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[0].nic.phy80211p timeTXToRX 0s
+attr unit s
+par VeinsResearchScenario.node[0].nic.phy80211p timeTXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[0].nic.phy80211p timeSleepToRX 0s
+attr unit s
+par VeinsResearchScenario.node[0].nic.phy80211p timeSleepToTX 0s
+attr unit s
+par VeinsResearchScenario.node[0].nic.phy80211p initialRadioState 0
+par VeinsResearchScenario.node[0].nic.phy80211p radioMinAtt 1
+par VeinsResearchScenario.node[0].nic.phy80211p radioMaxAtt 0
+par VeinsResearchScenario.node[0].nic.phy80211p nbRadioChannels 1
+par VeinsResearchScenario.node[0].nic.phy80211p initialRadioChannel 0
+par VeinsResearchScenario.node[0].nic.phy80211p ccaThreshold -65dBm
+attr unit dBm
+par VeinsResearchScenario.node[0].nic.phy80211p collectCollisionStatistics false
+par VeinsResearchScenario.node[0].nic.phy80211p allowTxDuringRx false
+scalar VeinsResearchScenario.node[0].nic.phy80211p busyTime 0
+par VeinsResearchScenario.node[0].nic.alohaMac typename "\"org.car2x.veins.modules.mac.ieee80211p.AlohaMac\""
+par VeinsResearchScenario.node[0].nic.alohaMac notAffectedByHostState false
+par VeinsResearchScenario.node[0].nic.alohaMac headerLength 0bit
+attr unit bit
+par VeinsResearchScenario.node[0].nic.alohaMac address "\"auto\""
+par VeinsResearchScenario.node[0].nic.alohaMac txPower 20mW
+attr unit mW
+par VeinsResearchScenario.node[0].nic.alohaMac bitrate 6e+06bps
+attr unit bps
+scalar VeinsResearchScenario.node[0].nic.alohaMac AlohaSentPackets 1
+scalar VeinsResearchScenario.node[0].nic.alohaMac AlohaReceivedPackets 0
+scalar VeinsResearchScenario.node[0].nic.alohaMac AlohaCollisionPackets 0
+scalar VeinsResearchScenario.node[0].nic.alohaMac AlohaReceptionWhileSending 8
+scalar VeinsResearchScenario.node[0].nic.alohaMac AlohaBitErrorPackets 0
+par VeinsResearchScenario.node[0].nic typename "\"org.car2x.veins.modules.nic.NicAloha\""
+par VeinsResearchScenario.node[0].nic connectionManagerName "\"connectionManager\""
+par VeinsResearchScenario.node[0].veinsmobility typename "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.node[0].veinsmobility notAffectedByHostState true
+par VeinsResearchScenario.node[0].veinsmobility x 0
+par VeinsResearchScenario.node[0].veinsmobility y 0
+par VeinsResearchScenario.node[0].veinsmobility z 0
+par VeinsResearchScenario.node[0].veinsmobility xOrientation 1
+par VeinsResearchScenario.node[0].veinsmobility yOrientation 0
+par VeinsResearchScenario.node[0].veinsmobility zOrientation 0
+par VeinsResearchScenario.node[0].veinsmobility hostPositionOffset 0m
+attr unit m
+par VeinsResearchScenario.node[0].veinsmobility setHostSpeed false
+par VeinsResearchScenario.node[0].veinsmobility accidentCount 1
+par VeinsResearchScenario.node[0].veinsmobility accidentStart 73s
+attr unit s
+par VeinsResearchScenario.node[0].veinsmobility accidentDuration 50s
+attr unit s
+par VeinsResearchScenario.node[0].veinsmobility accidentInterval "uniform(30s, 60s)"
+attr unit s
+scalar VeinsResearchScenario.node[0].veinsmobility startTime 1
+scalar VeinsResearchScenario.node[0].veinsmobility totalTime 199
+scalar VeinsResearchScenario.node[0].veinsmobility stopTime 200
+scalar VeinsResearchScenario.node[0].veinsmobility minSpeed 0
+scalar VeinsResearchScenario.node[0].veinsmobility maxSpeed 13.998502501768526
+scalar VeinsResearchScenario.node[0].veinsmobility totalDistance 1968.771795380077
+scalar VeinsResearchScenario.node[0].veinsmobility totalCO2Emission 408.51714720010165
+par VeinsResearchScenario.node[0] typename "\"org.car2x.veins.nodes.Car\""
+par VeinsResearchScenario.node[0] applType "\"TraCIDemo11p\""
+par VeinsResearchScenario.node[0] nicType "\"NicAloha\""
+par VeinsResearchScenario.node[0] veinsmobilityType "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.node[1].appl typename "\"org.car2x.veins.modules.application.traci.TraCIDemo11p\""
+par VeinsResearchScenario.node[1].appl headerLength 80bit
+attr unit bit
+par VeinsResearchScenario.node[1].appl sendBeacons false
+par VeinsResearchScenario.node[1].appl beaconLengthBits 256bit
+attr unit bit
+par VeinsResearchScenario.node[1].appl beaconUserPriority 7
+par VeinsResearchScenario.node[1].appl beaconInterval 1s
+attr unit s
+par VeinsResearchScenario.node[1].appl dataLengthBits 1024bit
+attr unit bit
+par VeinsResearchScenario.node[1].appl dataOnSch false
+par VeinsResearchScenario.node[1].appl dataUserPriority 7
+par VeinsResearchScenario.node[1].appl avoidBeaconSynchronization true
+par VeinsResearchScenario.node[1].appl sendWSA false
+par VeinsResearchScenario.node[1].appl wsaLengthBits 250bit
+attr unit bit
+par VeinsResearchScenario.node[1].appl wsaInterval 1s
+attr unit s
+scalar VeinsResearchScenario.node[1].appl generatedWSMs 1
+scalar VeinsResearchScenario.node[1].appl receivedWSMs 1
+scalar VeinsResearchScenario.node[1].appl generatedBSMs 0
+scalar VeinsResearchScenario.node[1].appl receivedBSMs 0
+scalar VeinsResearchScenario.node[1].appl generatedWSAs 0
+scalar VeinsResearchScenario.node[1].appl receivedWSAs 0
+par VeinsResearchScenario.node[1].nic.phy80211p typename "\"org.car2x.veins.modules.phy.PhyLayer80211p\""
+par VeinsResearchScenario.node[1].nic.phy80211p recordStats false
+par VeinsResearchScenario.node[1].nic.phy80211p usePropagationDelay true
+par VeinsResearchScenario.node[1].nic.phy80211p noiseFloor -98dBm
+attr unit dBm
+par VeinsResearchScenario.node[1].nic.phy80211p useNoiseFloor true
+par VeinsResearchScenario.node[1].nic.phy80211p antenna "xml('<Antenna id=\"monopole\" type=\"SampledAntenna1D\">\\n  <parameter name=\"samples\" type=\"string\" value=\"-0.888 -0.942 -1.109 -1.29 -1.543 -1.717 -1.898 -1.902 -1.979 -2.018 -2.18 -2.336 -2.354 -2.287 -2.181 -2.008 -1.837 -1.667 -1.538 -1.553 -1.687 -1.819 -1.921 -1.977 -1.902 -1.768 -1.672 -1.741 -1.888 -2.167 -2.304 -2.326 -2.114 -1.838 -1.53 -1.36 -1.275 -1.331 -1.524 -1.759 -2.046 -2.212 -2.251 -2.04 -1.732 -1.519 -1.476 -1.579 -1.713 -1.775 -1.73 -1.585 -1.423 -1.339 -1.263 -1.433 -1.62 -1.857 -1.973 -2.059 -2.114 -2.097 -1.991 -1.95 -1.865 -1.865 -1.736 -1.606 -1.371 -1.17 -0.986 -0.893\"/>\\n</Antenna>\\n')"
+par VeinsResearchScenario.node[1].nic.phy80211p antennaOffsetX 0m
+attr unit m
+par VeinsResearchScenario.node[1].nic.phy80211p antennaOffsetY 0m
+attr unit m
+par VeinsResearchScenario.node[1].nic.phy80211p antennaOffsetZ 1.895m
+attr unit m
+par VeinsResearchScenario.node[1].nic.phy80211p antennaOffsetYaw 0rad
+attr unit rad
+par VeinsResearchScenario.node[1].nic.phy80211p analogueModels "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[1].nic.phy80211p decider "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[1].nic.phy80211p minPowerLevel -110dBm
+attr unit dBm
+par VeinsResearchScenario.node[1].nic.phy80211p timeRXToTX 0s
+attr unit s
+par VeinsResearchScenario.node[1].nic.phy80211p timeRXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[1].nic.phy80211p timeTXToRX 0s
+attr unit s
+par VeinsResearchScenario.node[1].nic.phy80211p timeTXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[1].nic.phy80211p timeSleepToRX 0s
+attr unit s
+par VeinsResearchScenario.node[1].nic.phy80211p timeSleepToTX 0s
+attr unit s
+par VeinsResearchScenario.node[1].nic.phy80211p initialRadioState 0
+par VeinsResearchScenario.node[1].nic.phy80211p radioMinAtt 1
+par VeinsResearchScenario.node[1].nic.phy80211p radioMaxAtt 0
+par VeinsResearchScenario.node[1].nic.phy80211p nbRadioChannels 1
+par VeinsResearchScenario.node[1].nic.phy80211p initialRadioChannel 0
+par VeinsResearchScenario.node[1].nic.phy80211p ccaThreshold -65dBm
+attr unit dBm
+par VeinsResearchScenario.node[1].nic.phy80211p collectCollisionStatistics false
+par VeinsResearchScenario.node[1].nic.phy80211p allowTxDuringRx false
+scalar VeinsResearchScenario.node[1].nic.phy80211p busyTime 1.1836734693877552e-06
+par VeinsResearchScenario.node[1].nic.alohaMac typename "\"org.car2x.veins.modules.mac.ieee80211p.AlohaMac\""
+par VeinsResearchScenario.node[1].nic.alohaMac notAffectedByHostState false
+par VeinsResearchScenario.node[1].nic.alohaMac headerLength 0bit
+attr unit bit
+par VeinsResearchScenario.node[1].nic.alohaMac address "\"auto\""
+par VeinsResearchScenario.node[1].nic.alohaMac txPower 20mW
+attr unit mW
+par VeinsResearchScenario.node[1].nic.alohaMac bitrate 6e+06bps
+attr unit bps
+scalar VeinsResearchScenario.node[1].nic.alohaMac AlohaSentPackets 1
+scalar VeinsResearchScenario.node[1].nic.alohaMac AlohaReceivedPackets 1
+scalar VeinsResearchScenario.node[1].nic.alohaMac AlohaCollisionPackets 0
+scalar VeinsResearchScenario.node[1].nic.alohaMac AlohaReceptionWhileSending 7
+scalar VeinsResearchScenario.node[1].nic.alohaMac AlohaBitErrorPackets 0
+par VeinsResearchScenario.node[1].nic typename "\"org.car2x.veins.modules.nic.NicAloha\""
+par VeinsResearchScenario.node[1].nic connectionManagerName "\"connectionManager\""
+par VeinsResearchScenario.node[1].veinsmobility typename "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.node[1].veinsmobility notAffectedByHostState true
+par VeinsResearchScenario.node[1].veinsmobility x 0
+par VeinsResearchScenario.node[1].veinsmobility y 0
+par VeinsResearchScenario.node[1].veinsmobility z 0
+par VeinsResearchScenario.node[1].veinsmobility xOrientation 1
+par VeinsResearchScenario.node[1].veinsmobility yOrientation 0
+par VeinsResearchScenario.node[1].veinsmobility zOrientation 0
+par VeinsResearchScenario.node[1].veinsmobility hostPositionOffset 0m
+attr unit m
+par VeinsResearchScenario.node[1].veinsmobility setHostSpeed false
+par VeinsResearchScenario.node[1].veinsmobility accidentCount 0
+par VeinsResearchScenario.node[1].veinsmobility accidentStart 42.70964390365407s
+attr unit s
+par VeinsResearchScenario.node[1].veinsmobility accidentDuration "uniform(30s, 60s)"
+attr unit s
+par VeinsResearchScenario.node[1].veinsmobility accidentInterval "uniform(30s, 60s)"
+attr unit s
+scalar VeinsResearchScenario.node[1].veinsmobility startTime 4
+scalar VeinsResearchScenario.node[1].veinsmobility totalTime 196
+scalar VeinsResearchScenario.node[1].veinsmobility stopTime 200
+scalar VeinsResearchScenario.node[1].veinsmobility minSpeed 0
+scalar VeinsResearchScenario.node[1].veinsmobility maxSpeed 13.998578815588262
+scalar VeinsResearchScenario.node[1].veinsmobility totalDistance 1953.29649348046
+scalar VeinsResearchScenario.node[1].veinsmobility totalCO2Emission 402.7073469175225
+par VeinsResearchScenario.node[1] typename "\"org.car2x.veins.nodes.Car\""
+par VeinsResearchScenario.node[1] applType "\"TraCIDemo11p\""
+par VeinsResearchScenario.node[1] nicType "\"NicAloha\""
+par VeinsResearchScenario.node[1] veinsmobilityType "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.node[2].appl typename "\"org.car2x.veins.modules.application.traci.TraCIDemo11p\""
+par VeinsResearchScenario.node[2].appl headerLength 80bit
+attr unit bit
+par VeinsResearchScenario.node[2].appl sendBeacons false
+par VeinsResearchScenario.node[2].appl beaconLengthBits 256bit
+attr unit bit
+par VeinsResearchScenario.node[2].appl beaconUserPriority 7
+par VeinsResearchScenario.node[2].appl beaconInterval 1s
+attr unit s
+par VeinsResearchScenario.node[2].appl dataLengthBits 1024bit
+attr unit bit
+par VeinsResearchScenario.node[2].appl dataOnSch false
+par VeinsResearchScenario.node[2].appl dataUserPriority 7
+par VeinsResearchScenario.node[2].appl avoidBeaconSynchronization true
+par VeinsResearchScenario.node[2].appl sendWSA false
+par VeinsResearchScenario.node[2].appl wsaLengthBits 250bit
+attr unit bit
+par VeinsResearchScenario.node[2].appl wsaInterval 1s
+attr unit s
+scalar VeinsResearchScenario.node[2].appl generatedWSMs 1
+scalar VeinsResearchScenario.node[2].appl receivedWSMs 2
+scalar VeinsResearchScenario.node[2].appl generatedBSMs 0
+scalar VeinsResearchScenario.node[2].appl receivedBSMs 0
+scalar VeinsResearchScenario.node[2].appl generatedWSAs 0
+scalar VeinsResearchScenario.node[2].appl receivedWSAs 0
+par VeinsResearchScenario.node[2].nic.phy80211p typename "\"org.car2x.veins.modules.phy.PhyLayer80211p\""
+par VeinsResearchScenario.node[2].nic.phy80211p recordStats false
+par VeinsResearchScenario.node[2].nic.phy80211p usePropagationDelay true
+par VeinsResearchScenario.node[2].nic.phy80211p noiseFloor -98dBm
+attr unit dBm
+par VeinsResearchScenario.node[2].nic.phy80211p useNoiseFloor true
+par VeinsResearchScenario.node[2].nic.phy80211p antenna "xml('<Antenna id=\"monopole\" type=\"SampledAntenna1D\">\\n  <parameter name=\"samples\" type=\"string\" value=\"-0.888 -0.942 -1.109 -1.29 -1.543 -1.717 -1.898 -1.902 -1.979 -2.018 -2.18 -2.336 -2.354 -2.287 -2.181 -2.008 -1.837 -1.667 -1.538 -1.553 -1.687 -1.819 -1.921 -1.977 -1.902 -1.768 -1.672 -1.741 -1.888 -2.167 -2.304 -2.326 -2.114 -1.838 -1.53 -1.36 -1.275 -1.331 -1.524 -1.759 -2.046 -2.212 -2.251 -2.04 -1.732 -1.519 -1.476 -1.579 -1.713 -1.775 -1.73 -1.585 -1.423 -1.339 -1.263 -1.433 -1.62 -1.857 -1.973 -2.059 -2.114 -2.097 -1.991 -1.95 -1.865 -1.865 -1.736 -1.606 -1.371 -1.17 -0.986 -0.893\"/>\\n</Antenna>\\n')"
+par VeinsResearchScenario.node[2].nic.phy80211p antennaOffsetX 0m
+attr unit m
+par VeinsResearchScenario.node[2].nic.phy80211p antennaOffsetY 0m
+attr unit m
+par VeinsResearchScenario.node[2].nic.phy80211p antennaOffsetZ 1.895m
+attr unit m
+par VeinsResearchScenario.node[2].nic.phy80211p antennaOffsetYaw 0rad
+attr unit rad
+par VeinsResearchScenario.node[2].nic.phy80211p analogueModels "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[2].nic.phy80211p decider "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[2].nic.phy80211p minPowerLevel -110dBm
+attr unit dBm
+par VeinsResearchScenario.node[2].nic.phy80211p timeRXToTX 0s
+attr unit s
+par VeinsResearchScenario.node[2].nic.phy80211p timeRXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[2].nic.phy80211p timeTXToRX 0s
+attr unit s
+par VeinsResearchScenario.node[2].nic.phy80211p timeTXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[2].nic.phy80211p timeSleepToRX 0s
+attr unit s
+par VeinsResearchScenario.node[2].nic.phy80211p timeSleepToTX 0s
+attr unit s
+par VeinsResearchScenario.node[2].nic.phy80211p initialRadioState 0
+par VeinsResearchScenario.node[2].nic.phy80211p radioMinAtt 1
+par VeinsResearchScenario.node[2].nic.phy80211p radioMaxAtt 0
+par VeinsResearchScenario.node[2].nic.phy80211p nbRadioChannels 1
+par VeinsResearchScenario.node[2].nic.phy80211p initialRadioChannel 0
+par VeinsResearchScenario.node[2].nic.phy80211p ccaThreshold -65dBm
+attr unit dBm
+par VeinsResearchScenario.node[2].nic.phy80211p collectCollisionStatistics false
+par VeinsResearchScenario.node[2].nic.phy80211p allowTxDuringRx false
+scalar VeinsResearchScenario.node[2].nic.phy80211p busyTime 2.4041450777202075e-06
+par VeinsResearchScenario.node[2].nic.alohaMac typename "\"org.car2x.veins.modules.mac.ieee80211p.AlohaMac\""
+par VeinsResearchScenario.node[2].nic.alohaMac notAffectedByHostState false
+par VeinsResearchScenario.node[2].nic.alohaMac headerLength 0bit
+attr unit bit
+par VeinsResearchScenario.node[2].nic.alohaMac address "\"auto\""
+par VeinsResearchScenario.node[2].nic.alohaMac txPower 20mW
+attr unit mW
+par VeinsResearchScenario.node[2].nic.alohaMac bitrate 6e+06bps
+attr unit bps
+scalar VeinsResearchScenario.node[2].nic.alohaMac AlohaSentPackets 1
+scalar VeinsResearchScenario.node[2].nic.alohaMac AlohaReceivedPackets 2
+scalar VeinsResearchScenario.node[2].nic.alohaMac AlohaCollisionPackets 0
+scalar VeinsResearchScenario.node[2].nic.alohaMac AlohaReceptionWhileSending 6
+scalar VeinsResearchScenario.node[2].nic.alohaMac AlohaBitErrorPackets 0
+par VeinsResearchScenario.node[2].nic typename "\"org.car2x.veins.modules.nic.NicAloha\""
+par VeinsResearchScenario.node[2].nic connectionManagerName "\"connectionManager\""
+par VeinsResearchScenario.node[2].veinsmobility typename "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.node[2].veinsmobility notAffectedByHostState true
+par VeinsResearchScenario.node[2].veinsmobility x 0
+par VeinsResearchScenario.node[2].veinsmobility y 0
+par VeinsResearchScenario.node[2].veinsmobility z 0
+par VeinsResearchScenario.node[2].veinsmobility xOrientation 1
+par VeinsResearchScenario.node[2].veinsmobility yOrientation 0
+par VeinsResearchScenario.node[2].veinsmobility zOrientation 0
+par VeinsResearchScenario.node[2].veinsmobility hostPositionOffset 0m
+attr unit m
+par VeinsResearchScenario.node[2].veinsmobility setHostSpeed false
+par VeinsResearchScenario.node[2].veinsmobility accidentCount 0
+par VeinsResearchScenario.node[2].veinsmobility accidentStart 38.926038157660514s
+attr unit s
+par VeinsResearchScenario.node[2].veinsmobility accidentDuration "uniform(30s, 60s)"
+attr unit s
+par VeinsResearchScenario.node[2].veinsmobility accidentInterval "uniform(30s, 60s)"
+attr unit s
+scalar VeinsResearchScenario.node[2].veinsmobility startTime 7
+scalar VeinsResearchScenario.node[2].veinsmobility totalTime 193
+scalar VeinsResearchScenario.node[2].veinsmobility stopTime 200
+scalar VeinsResearchScenario.node[2].veinsmobility minSpeed 0
+scalar VeinsResearchScenario.node[2].veinsmobility maxSpeed 13.997141638149042
+scalar VeinsResearchScenario.node[2].veinsmobility totalDistance 1938.7927048954812
+scalar VeinsResearchScenario.node[2].veinsmobility totalCO2Emission 398.4432209680271
+par VeinsResearchScenario.node[2] typename "\"org.car2x.veins.nodes.Car\""
+par VeinsResearchScenario.node[2] applType "\"TraCIDemo11p\""
+par VeinsResearchScenario.node[2] nicType "\"NicAloha\""
+par VeinsResearchScenario.node[2] veinsmobilityType "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.node[3].appl typename "\"org.car2x.veins.modules.application.traci.TraCIDemo11p\""
+par VeinsResearchScenario.node[3].appl headerLength 80bit
+attr unit bit
+par VeinsResearchScenario.node[3].appl sendBeacons false
+par VeinsResearchScenario.node[3].appl beaconLengthBits 256bit
+attr unit bit
+par VeinsResearchScenario.node[3].appl beaconUserPriority 7
+par VeinsResearchScenario.node[3].appl beaconInterval 1s
+attr unit s
+par VeinsResearchScenario.node[3].appl dataLengthBits 1024bit
+attr unit bit
+par VeinsResearchScenario.node[3].appl dataOnSch false
+par VeinsResearchScenario.node[3].appl dataUserPriority 7
+par VeinsResearchScenario.node[3].appl avoidBeaconSynchronization true
+par VeinsResearchScenario.node[3].appl sendWSA false
+par VeinsResearchScenario.node[3].appl wsaLengthBits 250bit
+attr unit bit
+par VeinsResearchScenario.node[3].appl wsaInterval 1s
+attr unit s
+scalar VeinsResearchScenario.node[3].appl generatedWSMs 1
+scalar VeinsResearchScenario.node[3].appl receivedWSMs 3
+scalar VeinsResearchScenario.node[3].appl generatedBSMs 0
+scalar VeinsResearchScenario.node[3].appl receivedBSMs 0
+scalar VeinsResearchScenario.node[3].appl generatedWSAs 0
+scalar VeinsResearchScenario.node[3].appl receivedWSAs 0
+par VeinsResearchScenario.node[3].nic.phy80211p typename "\"org.car2x.veins.modules.phy.PhyLayer80211p\""
+par VeinsResearchScenario.node[3].nic.phy80211p recordStats false
+par VeinsResearchScenario.node[3].nic.phy80211p usePropagationDelay true
+par VeinsResearchScenario.node[3].nic.phy80211p noiseFloor -98dBm
+attr unit dBm
+par VeinsResearchScenario.node[3].nic.phy80211p useNoiseFloor true
+par VeinsResearchScenario.node[3].nic.phy80211p antenna "xml('<Antenna id=\"monopole\" type=\"SampledAntenna1D\">\\n  <parameter name=\"samples\" type=\"string\" value=\"-0.888 -0.942 -1.109 -1.29 -1.543 -1.717 -1.898 -1.902 -1.979 -2.018 -2.18 -2.336 -2.354 -2.287 -2.181 -2.008 -1.837 -1.667 -1.538 -1.553 -1.687 -1.819 -1.921 -1.977 -1.902 -1.768 -1.672 -1.741 -1.888 -2.167 -2.304 -2.326 -2.114 -1.838 -1.53 -1.36 -1.275 -1.331 -1.524 -1.759 -2.046 -2.212 -2.251 -2.04 -1.732 -1.519 -1.476 -1.579 -1.713 -1.775 -1.73 -1.585 -1.423 -1.339 -1.263 -1.433 -1.62 -1.857 -1.973 -2.059 -2.114 -2.097 -1.991 -1.95 -1.865 -1.865 -1.736 -1.606 -1.371 -1.17 -0.986 -0.893\"/>\\n</Antenna>\\n')"
+par VeinsResearchScenario.node[3].nic.phy80211p antennaOffsetX 0m
+attr unit m
+par VeinsResearchScenario.node[3].nic.phy80211p antennaOffsetY 0m
+attr unit m
+par VeinsResearchScenario.node[3].nic.phy80211p antennaOffsetZ 1.895m
+attr unit m
+par VeinsResearchScenario.node[3].nic.phy80211p antennaOffsetYaw 0rad
+attr unit rad
+par VeinsResearchScenario.node[3].nic.phy80211p analogueModels "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[3].nic.phy80211p decider "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[3].nic.phy80211p minPowerLevel -110dBm
+attr unit dBm
+par VeinsResearchScenario.node[3].nic.phy80211p timeRXToTX 0s
+attr unit s
+par VeinsResearchScenario.node[3].nic.phy80211p timeRXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[3].nic.phy80211p timeTXToRX 0s
+attr unit s
+par VeinsResearchScenario.node[3].nic.phy80211p timeTXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[3].nic.phy80211p timeSleepToRX 0s
+attr unit s
+par VeinsResearchScenario.node[3].nic.phy80211p timeSleepToTX 0s
+attr unit s
+par VeinsResearchScenario.node[3].nic.phy80211p initialRadioState 0
+par VeinsResearchScenario.node[3].nic.phy80211p radioMinAtt 1
+par VeinsResearchScenario.node[3].nic.phy80211p radioMaxAtt 0
+par VeinsResearchScenario.node[3].nic.phy80211p nbRadioChannels 1
+par VeinsResearchScenario.node[3].nic.phy80211p initialRadioChannel 0
+par VeinsResearchScenario.node[3].nic.phy80211p ccaThreshold -65dBm
+attr unit dBm
+par VeinsResearchScenario.node[3].nic.phy80211p collectCollisionStatistics false
+par VeinsResearchScenario.node[3].nic.phy80211p allowTxDuringRx false
+scalar VeinsResearchScenario.node[3].nic.phy80211p busyTime 3.6631578947368423e-06
+par VeinsResearchScenario.node[3].nic.alohaMac typename "\"org.car2x.veins.modules.mac.ieee80211p.AlohaMac\""
+par VeinsResearchScenario.node[3].nic.alohaMac notAffectedByHostState false
+par VeinsResearchScenario.node[3].nic.alohaMac headerLength 0bit
+attr unit bit
+par VeinsResearchScenario.node[3].nic.alohaMac address "\"auto\""
+par VeinsResearchScenario.node[3].nic.alohaMac txPower 20mW
+attr unit mW
+par VeinsResearchScenario.node[3].nic.alohaMac bitrate 6e+06bps
+attr unit bps
+scalar VeinsResearchScenario.node[3].nic.alohaMac AlohaSentPackets 1
+scalar VeinsResearchScenario.node[3].nic.alohaMac AlohaReceivedPackets 3
+scalar VeinsResearchScenario.node[3].nic.alohaMac AlohaCollisionPackets 0
+scalar VeinsResearchScenario.node[3].nic.alohaMac AlohaReceptionWhileSending 5
+scalar VeinsResearchScenario.node[3].nic.alohaMac AlohaBitErrorPackets 0
+par VeinsResearchScenario.node[3].nic typename "\"org.car2x.veins.modules.nic.NicAloha\""
+par VeinsResearchScenario.node[3].nic connectionManagerName "\"connectionManager\""
+par VeinsResearchScenario.node[3].veinsmobility typename "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.node[3].veinsmobility notAffectedByHostState true
+par VeinsResearchScenario.node[3].veinsmobility x 0
+par VeinsResearchScenario.node[3].veinsmobility y 0
+par VeinsResearchScenario.node[3].veinsmobility z 0
+par VeinsResearchScenario.node[3].veinsmobility xOrientation 1
+par VeinsResearchScenario.node[3].veinsmobility yOrientation 0
+par VeinsResearchScenario.node[3].veinsmobility zOrientation 0
+par VeinsResearchScenario.node[3].veinsmobility hostPositionOffset 0m
+attr unit m
+par VeinsResearchScenario.node[3].veinsmobility setHostSpeed false
+par VeinsResearchScenario.node[3].veinsmobility accidentCount 0
+par VeinsResearchScenario.node[3].veinsmobility accidentStart 41.50324563961476s
+attr unit s
+par VeinsResearchScenario.node[3].veinsmobility accidentDuration "uniform(30s, 60s)"
+attr unit s
+par VeinsResearchScenario.node[3].veinsmobility accidentInterval "uniform(30s, 60s)"
+attr unit s
+scalar VeinsResearchScenario.node[3].veinsmobility startTime 10
+scalar VeinsResearchScenario.node[3].veinsmobility totalTime 190
+scalar VeinsResearchScenario.node[3].veinsmobility stopTime 200
+scalar VeinsResearchScenario.node[3].veinsmobility minSpeed 0
+scalar VeinsResearchScenario.node[3].veinsmobility maxSpeed 13.998921147088986
+scalar VeinsResearchScenario.node[3].veinsmobility totalDistance 1922.9886181094435
+scalar VeinsResearchScenario.node[3].veinsmobility totalCO2Emission 395.3327671027525
+par VeinsResearchScenario.node[3] typename "\"org.car2x.veins.nodes.Car\""
+par VeinsResearchScenario.node[3] applType "\"TraCIDemo11p\""
+par VeinsResearchScenario.node[3] nicType "\"NicAloha\""
+par VeinsResearchScenario.node[3] veinsmobilityType "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.node[4].appl typename "\"org.car2x.veins.modules.application.traci.TraCIDemo11p\""
+par VeinsResearchScenario.node[4].appl headerLength 80bit
+attr unit bit
+par VeinsResearchScenario.node[4].appl sendBeacons false
+par VeinsResearchScenario.node[4].appl beaconLengthBits 256bit
+attr unit bit
+par VeinsResearchScenario.node[4].appl beaconUserPriority 7
+par VeinsResearchScenario.node[4].appl beaconInterval 1s
+attr unit s
+par VeinsResearchScenario.node[4].appl dataLengthBits 1024bit
+attr unit bit
+par VeinsResearchScenario.node[4].appl dataOnSch false
+par VeinsResearchScenario.node[4].appl dataUserPriority 7
+par VeinsResearchScenario.node[4].appl avoidBeaconSynchronization true
+par VeinsResearchScenario.node[4].appl sendWSA false
+par VeinsResearchScenario.node[4].appl wsaLengthBits 250bit
+attr unit bit
+par VeinsResearchScenario.node[4].appl wsaInterval 1s
+attr unit s
+scalar VeinsResearchScenario.node[4].appl generatedWSMs 1
+scalar VeinsResearchScenario.node[4].appl receivedWSMs 5
+scalar VeinsResearchScenario.node[4].appl generatedBSMs 0
+scalar VeinsResearchScenario.node[4].appl receivedBSMs 0
+scalar VeinsResearchScenario.node[4].appl generatedWSAs 0
+scalar VeinsResearchScenario.node[4].appl receivedWSAs 0
+par VeinsResearchScenario.node[4].nic.phy80211p typename "\"org.car2x.veins.modules.phy.PhyLayer80211p\""
+par VeinsResearchScenario.node[4].nic.phy80211p recordStats false
+par VeinsResearchScenario.node[4].nic.phy80211p usePropagationDelay true
+par VeinsResearchScenario.node[4].nic.phy80211p noiseFloor -98dBm
+attr unit dBm
+par VeinsResearchScenario.node[4].nic.phy80211p useNoiseFloor true
+par VeinsResearchScenario.node[4].nic.phy80211p antenna "xml('<Antenna id=\"monopole\" type=\"SampledAntenna1D\">\\n  <parameter name=\"samples\" type=\"string\" value=\"-0.888 -0.942 -1.109 -1.29 -1.543 -1.717 -1.898 -1.902 -1.979 -2.018 -2.18 -2.336 -2.354 -2.287 -2.181 -2.008 -1.837 -1.667 -1.538 -1.553 -1.687 -1.819 -1.921 -1.977 -1.902 -1.768 -1.672 -1.741 -1.888 -2.167 -2.304 -2.326 -2.114 -1.838 -1.53 -1.36 -1.275 -1.331 -1.524 -1.759 -2.046 -2.212 -2.251 -2.04 -1.732 -1.519 -1.476 -1.579 -1.713 -1.775 -1.73 -1.585 -1.423 -1.339 -1.263 -1.433 -1.62 -1.857 -1.973 -2.059 -2.114 -2.097 -1.991 -1.95 -1.865 -1.865 -1.736 -1.606 -1.371 -1.17 -0.986 -0.893\"/>\\n</Antenna>\\n')"
+par VeinsResearchScenario.node[4].nic.phy80211p antennaOffsetX 0m
+attr unit m
+par VeinsResearchScenario.node[4].nic.phy80211p antennaOffsetY 0m
+attr unit m
+par VeinsResearchScenario.node[4].nic.phy80211p antennaOffsetZ 1.895m
+attr unit m
+par VeinsResearchScenario.node[4].nic.phy80211p antennaOffsetYaw 0rad
+attr unit rad
+par VeinsResearchScenario.node[4].nic.phy80211p analogueModels "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[4].nic.phy80211p decider "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.node[4].nic.phy80211p minPowerLevel -110dBm
+attr unit dBm
+par VeinsResearchScenario.node[4].nic.phy80211p timeRXToTX 0s
+attr unit s
+par VeinsResearchScenario.node[4].nic.phy80211p timeRXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[4].nic.phy80211p timeTXToRX 0s
+attr unit s
+par VeinsResearchScenario.node[4].nic.phy80211p timeTXToSleep 0s
+attr unit s
+par VeinsResearchScenario.node[4].nic.phy80211p timeSleepToRX 0s
+attr unit s
+par VeinsResearchScenario.node[4].nic.phy80211p timeSleepToTX 0s
+attr unit s
+par VeinsResearchScenario.node[4].nic.phy80211p initialRadioState 0
+par VeinsResearchScenario.node[4].nic.phy80211p radioMinAtt 1
+par VeinsResearchScenario.node[4].nic.phy80211p radioMaxAtt 0
+par VeinsResearchScenario.node[4].nic.phy80211p nbRadioChannels 1
+par VeinsResearchScenario.node[4].nic.phy80211p initialRadioChannel 0
+par VeinsResearchScenario.node[4].nic.phy80211p ccaThreshold -65dBm
+attr unit dBm
+par VeinsResearchScenario.node[4].nic.phy80211p collectCollisionStatistics false
+par VeinsResearchScenario.node[4].nic.phy80211p allowTxDuringRx false
+scalar VeinsResearchScenario.node[4].nic.phy80211p busyTime 6.203208556149733e-06
+par VeinsResearchScenario.node[4].nic.alohaMac typename "\"org.car2x.veins.modules.mac.ieee80211p.AlohaMac\""
+par VeinsResearchScenario.node[4].nic.alohaMac notAffectedByHostState false
+par VeinsResearchScenario.node[4].nic.alohaMac headerLength 0bit
+attr unit bit
+par VeinsResearchScenario.node[4].nic.alohaMac address "\"auto\""
+par VeinsResearchScenario.node[4].nic.alohaMac txPower 20mW
+attr unit mW
+par VeinsResearchScenario.node[4].nic.alohaMac bitrate 6e+06bps
+attr unit bps
+scalar VeinsResearchScenario.node[4].nic.alohaMac AlohaSentPackets 1
+scalar VeinsResearchScenario.node[4].nic.alohaMac AlohaReceivedPackets 5
+scalar VeinsResearchScenario.node[4].nic.alohaMac AlohaCollisionPackets 0
+scalar VeinsResearchScenario.node[4].nic.alohaMac AlohaReceptionWhileSending 3
+scalar VeinsResearchScenario.node[4].nic.alohaMac AlohaBitErrorPackets 0
+par VeinsResearchScenario.node[4].nic typename "\"org.car2x.veins.modules.nic.NicAloha\""
+par VeinsResearchScenario.node[4].nic connectionManagerName "\"connectionManager\""
+par VeinsResearchScenario.node[4].veinsmobility typename "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.node[4].veinsmobility notAffectedByHostState true
+par VeinsResearchScenario.node[4].veinsmobility x 0
+par VeinsResearchScenario.node[4].veinsmobility y 0
+par VeinsResearchScenario.node[4].veinsmobility z 0
+par VeinsResearchScenario.node[4].veinsmobility xOrientation 1
+par VeinsResearchScenario.node[4].veinsmobility yOrientation 0
+par VeinsResearchScenario.node[4].veinsmobility zOrientation 0
+par VeinsResearchScenario.node[4].veinsmobility hostPositionOffset 0m
+attr unit m
+par VeinsResearchScenario.node[4].veinsmobility setHostSpeed false
+par VeinsResearchScenario.node[4].veinsmobility accidentCount 0
+par VeinsResearchScenario.node[4].veinsmobility accidentStart 44.39931514207274s
+attr unit s
+par VeinsResearchScenario.node[4].veinsmobility accidentDuration "uniform(30s, 60s)"
+attr unit s
+par VeinsResearchScenario.node[4].veinsmobility accidentInterval "uniform(30s, 60s)"
+attr unit s
+scalar VeinsResearchScenario.node[4].veinsmobility startTime 13
+scalar VeinsResearchScenario.node[4].veinsmobility totalTime 187
+scalar VeinsResearchScenario.node[4].veinsmobility stopTime 200
+scalar VeinsResearchScenario.node[4].veinsmobility minSpeed 0
+scalar VeinsResearchScenario.node[4].veinsmobility maxSpeed 13.999391850768589
+scalar VeinsResearchScenario.node[4].veinsmobility totalDistance 1904.9592922288837
+scalar VeinsResearchScenario.node[4].veinsmobility totalCO2Emission 386.20174308695334
+par VeinsResearchScenario.node[4] typename "\"org.car2x.veins.nodes.Car\""
+par VeinsResearchScenario.node[4] applType "\"TraCIDemo11p\""
+par VeinsResearchScenario.node[4] nicType "\"NicAloha\""
+par VeinsResearchScenario.node[4] veinsmobilityType "\"org.car2x.veins.modules.mobility.traci.TraCIMobility\""
+par VeinsResearchScenario.rsu[0].appl typename "\"org.car2x.veins.modules.application.traci.TraCIDemoRSU11p\""
+par VeinsResearchScenario.rsu[0].appl headerLength 80bit
+attr unit bit
+par VeinsResearchScenario.rsu[0].appl sendBeacons false
+par VeinsResearchScenario.rsu[0].appl beaconLengthBits 256bit
+attr unit bit
+par VeinsResearchScenario.rsu[0].appl beaconUserPriority 7
+par VeinsResearchScenario.rsu[0].appl beaconInterval 1s
+attr unit s
+par VeinsResearchScenario.rsu[0].appl dataLengthBits 1024bit
+attr unit bit
+par VeinsResearchScenario.rsu[0].appl dataOnSch false
+par VeinsResearchScenario.rsu[0].appl dataUserPriority 5
+par VeinsResearchScenario.rsu[0].appl avoidBeaconSynchronization true
+par VeinsResearchScenario.rsu[0].appl sendWSA false
+par VeinsResearchScenario.rsu[0].appl wsaLengthBits 250bit
+attr unit bit
+par VeinsResearchScenario.rsu[0].appl wsaInterval 1s
+attr unit s
+scalar VeinsResearchScenario.rsu[0].appl generatedWSMs 4
+scalar VeinsResearchScenario.rsu[0].appl receivedWSMs 4
+scalar VeinsResearchScenario.rsu[0].appl generatedBSMs 0
+scalar VeinsResearchScenario.rsu[0].appl receivedBSMs 0
+scalar VeinsResearchScenario.rsu[0].appl generatedWSAs 0
+scalar VeinsResearchScenario.rsu[0].appl receivedWSAs 0
+par VeinsResearchScenario.rsu[0].nic.phy80211p typename "\"org.car2x.veins.modules.phy.PhyLayer80211p\""
+par VeinsResearchScenario.rsu[0].nic.phy80211p recordStats false
+par VeinsResearchScenario.rsu[0].nic.phy80211p usePropagationDelay true
+par VeinsResearchScenario.rsu[0].nic.phy80211p noiseFloor -98dBm
+attr unit dBm
+par VeinsResearchScenario.rsu[0].nic.phy80211p useNoiseFloor true
+par VeinsResearchScenario.rsu[0].nic.phy80211p antenna "xml('<Antenna id=\"monopole\" type=\"SampledAntenna1D\">\\n  <parameter name=\"samples\" type=\"string\" value=\"-0.888 -0.942 -1.109 -1.29 -1.543 -1.717 -1.898 -1.902 -1.979 -2.018 -2.18 -2.336 -2.354 -2.287 -2.181 -2.008 -1.837 -1.667 -1.538 -1.553 -1.687 -1.819 -1.921 -1.977 -1.902 -1.768 -1.672 -1.741 -1.888 -2.167 -2.304 -2.326 -2.114 -1.838 -1.53 -1.36 -1.275 -1.331 -1.524 -1.759 -2.046 -2.212 -2.251 -2.04 -1.732 -1.519 -1.476 -1.579 -1.713 -1.775 -1.73 -1.585 -1.423 -1.339 -1.263 -1.433 -1.62 -1.857 -1.973 -2.059 -2.114 -2.097 -1.991 -1.95 -1.865 -1.865 -1.736 -1.606 -1.371 -1.17 -0.986 -0.893\"/>\\n</Antenna>\\n')"
+par VeinsResearchScenario.rsu[0].nic.phy80211p antennaOffsetX 0m
+attr unit m
+par VeinsResearchScenario.rsu[0].nic.phy80211p antennaOffsetY 0m
+attr unit m
+par VeinsResearchScenario.rsu[0].nic.phy80211p antennaOffsetZ 0m
+attr unit m
+par VeinsResearchScenario.rsu[0].nic.phy80211p antennaOffsetYaw 0rad
+attr unit rad
+par VeinsResearchScenario.rsu[0].nic.phy80211p analogueModels "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.rsu[0].nic.phy80211p decider "xml('<root>\\n  <AnalogueModels>\\n    <AnalogueModel thresholding=\"true\" type=\"SimplePathlossModel\">\\n      <parameter name=\"alpha\" type=\"double\" value=\"2.0\"/>\\n    </AnalogueModel>\\n    <AnalogueModel thresholding=\"true\" type=\"SimpleObstacleShadowing\">\\n      <obstacles>\\n        <type db-per-cut=\"9\" db-per-meter=\"0.4\" id=\"building\"/>\\n      </obstacles>\\n    </AnalogueModel>\\n  </AnalogueModels>\\n  <Decider type=\"Decider80211p\">\\n    <parameter name=\"centerFrequency\" type=\"double\" value=\"5.890e9\"/>\\n  </Decider>\\n</root>\\n')"
+par VeinsResearchScenario.rsu[0].nic.phy80211p minPowerLevel -110dBm
+attr unit dBm
+par VeinsResearchScenario.rsu[0].nic.phy80211p timeRXToTX 0s
+attr unit s
+par VeinsResearchScenario.rsu[0].nic.phy80211p timeRXToSleep 0s
+attr unit s
+par VeinsResearchScenario.rsu[0].nic.phy80211p timeTXToRX 0s
+attr unit s
+par VeinsResearchScenario.rsu[0].nic.phy80211p timeTXToSleep 0s
+attr unit s
+par VeinsResearchScenario.rsu[0].nic.phy80211p timeSleepToRX 0s
+attr unit s
+par VeinsResearchScenario.rsu[0].nic.phy80211p timeSleepToTX 0s
+attr unit s
+par VeinsResearchScenario.rsu[0].nic.phy80211p initialRadioState 0
+par VeinsResearchScenario.rsu[0].nic.phy80211p radioMinAtt 1
+par VeinsResearchScenario.rsu[0].nic.phy80211p radioMaxAtt 0
+par VeinsResearchScenario.rsu[0].nic.phy80211p nbRadioChannels 1
+par VeinsResearchScenario.rsu[0].nic.phy80211p initialRadioChannel 0
+par VeinsResearchScenario.rsu[0].nic.phy80211p ccaThreshold -65dBm
+attr unit dBm
+par VeinsResearchScenario.rsu[0].nic.phy80211p collectCollisionStatistics false
+par VeinsResearchScenario.rsu[0].nic.phy80211p allowTxDuringRx false
+scalar VeinsResearchScenario.rsu[0].nic.phy80211p busyTime 4.64e-06
+par VeinsResearchScenario.rsu[0].nic.alohaMac typename "\"org.car2x.veins.modules.mac.ieee80211p.AlohaMac\""
+par VeinsResearchScenario.rsu[0].nic.alohaMac notAffectedByHostState false
+par VeinsResearchScenario.rsu[0].nic.alohaMac headerLength 0bit
+attr unit bit
+par VeinsResearchScenario.rsu[0].nic.alohaMac address "\"auto\""
+par VeinsResearchScenario.rsu[0].nic.alohaMac txPower 20mW
+attr unit mW
+par VeinsResearchScenario.rsu[0].nic.alohaMac bitrate 6e+06bps
+attr unit bps
+scalar VeinsResearchScenario.rsu[0].nic.alohaMac AlohaSentPackets 4
+scalar VeinsResearchScenario.rsu[0].nic.alohaMac AlohaReceivedPackets 4
+scalar VeinsResearchScenario.rsu[0].nic.alohaMac AlohaCollisionPackets 0
+scalar VeinsResearchScenario.rsu[0].nic.alohaMac AlohaReceptionWhileSending 1
+scalar VeinsResearchScenario.rsu[0].nic.alohaMac AlohaBitErrorPackets 0
+par VeinsResearchScenario.rsu[0].nic typename "\"org.car2x.veins.modules.nic.NicAloha\""
+par VeinsResearchScenario.rsu[0].nic connectionManagerName "\"connectionManager\""
+par VeinsResearchScenario.rsu[0].mobility typename "\"org.car2x.veins.base.modules.BaseMobility\""
+par VeinsResearchScenario.rsu[0].mobility notAffectedByHostState true
+par VeinsResearchScenario.rsu[0].mobility x 2000
+par VeinsResearchScenario.rsu[0].mobility y 2000
+par VeinsResearchScenario.rsu[0].mobility z 3
+par VeinsResearchScenario.rsu[0].mobility xOrientation 1
+par VeinsResearchScenario.rsu[0].mobility yOrientation 0
+par VeinsResearchScenario.rsu[0].mobility zOrientation 0
+par VeinsResearchScenario.rsu[0] typename "\"org.car2x.veins.nodes.RSU\""
+par VeinsResearchScenario.rsu[0] applType "\"TraCIDemoRSU11p\""
+par VeinsResearchScenario.rsu[0] nicType "\"NicAloha\""
+par VeinsResearchScenario typename "\"VeinsResearchScenario\""
+par VeinsResearchScenario playgroundSizeX 2500m
+attr unit m
+par VeinsResearchScenario playgroundSizeY 2500m
+attr unit m
+par VeinsResearchScenario playgroundSizeZ 50m
+attr unit m
+

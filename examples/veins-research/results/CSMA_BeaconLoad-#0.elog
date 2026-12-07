@@ -1,0 +1,135 @@
+SB ov 1540 ev 2 rid CSMA_BeaconLoad-0-20261207-13:52:36-7080
+
+E # 0 t 0 m 1 ce -1 msg -1
+MC id 1 c omnetpp::cModule t VeinsResearchScenario n VeinsResearchScenario cm 1
+MDC id 1 d bgb=2500,2500
+MC id 2 c veins::ObstacleControl t org.car2x.veins.modules.obstacle.ObstacleControl pid 1 n obstacles
+MDC id 2 d p=240,50;i=misc/town
+MC id 3 c veins::AnnotationManager t org.car2x.veins.modules.world.annotations.AnnotationManager pid 1 n annotations
+MDC id 3 d p=260,50;i=msg/paperclip
+MC id 4 c veins::ConnectionManager t org.car2x.veins.base.connectionManager.ConnectionManager pid 1 n connectionManager
+MDC id 4 d p=150,0;i=abstract/multicast
+MC id 5 c veins::BaseWorldUtility t org.car2x.veins.base.modules.BaseWorldUtility pid 1 n world
+MDC id 5 d p=30,0;i=misc/globe
+MC id 6 c veins::TraCIScenarioManagerLaunchd t org.car2x.veins.modules.mobility.traci.TraCIScenarioManagerLaunchd pid 1 n manager
+MDC id 6 d p=512,128;i=block/network2
+MC id 7 c veins::RoadsCanvasVisualizer t org.car2x.veins.visualizer.roads.RoadsCanvasVisualizer pid 1 n roadsCanvasVisualizer
+MDC id 7 d p=300,0;i=block/segm
+MC id 8 c omnetpp::cModule t org.car2x.veins.nodes.RSU pid 1 n rsu[0] cm 1
+GC m 8 g 0 n veinsradioIn o 0
+MDC id 8 d p=150,140;i=veins/sign/yellowdiamond;is=vs
+MC id 9 c veins::TraCIDemoRSU11p t org.car2x.veins.modules.application.traci.TraCIDemoRSU11p pid 8 n appl
+GC m 9 g 0 n lowerLayerIn o 0
+GC m 9 g 3 n lowerLayerOut o 1
+GC m 9 g 4 n lowerControlIn o 0
+GC m 9 g 7 n lowerControlOut o 1
+MDC id 9 d p=60,50;i=block/app2
+MC id 10 c omnetpp::cModule t org.car2x.veins.modules.nic.Nic80211p pid 8 n nic cm 1
+GC m 10 g 0 n upperLayerIn o 0
+GC m 10 g 3 n upperLayerOut o 1
+GC m 10 g 5 n upperControlOut o 1
+GC m 10 g 6 n upperControlIn o 0
+GC m 10 g 8 n radioIn o 0
+MDC id 10 d p=60,166
+MC id 11 c veins::BaseMobility t org.car2x.veins.base.modules.BaseMobility pid 8 n mobility
+MDC id 11 d p=130,172;i=block/cogwheel
+CC sm 10 sg 3 dm 9 dg 0
+CC sm 9 sg 3 dm 10 dg 0
+CC sm 10 sg 5 dm 9 dg 4
+CC sm 9 sg 7 dm 10 dg 6
+CC sm 8 sg 0 dm 10 dg 8
+MC id 12 c veins::PhyLayer80211p t org.car2x.veins.modules.phy.PhyLayer80211p pid 10 n phy80211p
+GC m 12 g 0 n upperLayerIn o 0
+GC m 12 g 3 n upperLayerOut o 1
+GC m 12 g 4 n upperControlIn o 0
+GC m 12 g 7 n upperControlOut o 1
+GC m 12 g 8 n radioIn o 0
+MDC id 12 d p=69,218;i=block/process_s
+MC id 13 c veins::Mac1609_4 t org.car2x.veins.modules.mac.ieee80211p.Mac1609_4 pid 10 n mac1609_4
+GC m 13 g 0 n upperLayerIn o 0
+GC m 13 g 3 n upperLayerOut o 1
+GC m 13 g 4 n upperControlIn o 0
+GC m 13 g 7 n upperControlOut o 1
+GC m 13 g 8 n lowerLayerIn o 0
+GC m 13 g 11 n lowerLayerOut o 1
+GC m 13 g 12 n lowerControlIn o 0
+GC m 13 g 15 n lowerControlOut o 1
+MDC id 13 d p=69,82
+CC sm 10 sg 8 dm 12 dg 8
+CC sm 13 sg 15 dm 12 dg 4
+CC sm 13 sg 11 dm 12 dg 0
+CC sm 12 sg 3 dm 13 dg 8
+CC sm 12 sg 7 dm 13 dg 12
+CC sm 10 sg 6 dm 13 dg 4
+CC sm 10 sg 0 dm 13 dg 0
+CC sm 13 sg 3 dm 10 dg 3
+CC sm 13 sg 7 dm 10 dg 5
+CMB sm 1 tm 2 m initialize(0)
+CME
+CMB sm 1 tm 3 m initialize(0)
+CME
+CMB sm 1 tm 4 m initialize(0)
+- INFO: max interference distance:2600
+CME
+CMB sm 1 tm 5 m initialize(0)
+CME
+CMB sm 1 tm 6 m initialize(0)
+CME
+CMB sm 1 tm 7 m initialize(0)
+CME
+CMB sm 1 tm 8 m initialize(0)
+CME
+CMB sm 1 tm 9 m initialize(0)
+CM id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n "beacon evt" pe -1
+CM id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n "wsa evt" k 1 pe -1
+CME
+CMB sm 1 tm 10 m initialize(0)
+CME
+CMB sm 1 tm 12 m initialize(0)
+CM id 2 tid 2 eid 2 etid 2 c omnetpp::cMessage n "radio switching over" k 22001 pe -1
+CM id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n "transmission over" k 22000 pe -1
+CME
+CMB sm 1 tm 13 m initialize(0)
+CM id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n ChannelStateMsg pe -1
+CM id 5 tid 5 eid 5 etid 5 c omnetpp::cMessage n AckTimeOut pe -1
+CM id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n AckTimeOut pe -1
+CM id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n AckTimeOut pe -1
+CM id 8 tid 8 eid 8 etid 8 c omnetpp::cMessage n AckTimeOut pe -1
+CM id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n AckTimeOut pe -1
+CM id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n AckTimeOut pe -1
+CM id 11 tid 11 eid 11 etid 11 c omnetpp::cMessage n AckTimeOut pe -1
+CM id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n AckTimeOut pe -1
+CM id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n "next Mac Event" pe -1
+CME
+CMB sm 1 tm 11 m initialize(0)
+CME
+CMB sm 1 tm 2 m initialize(1)
+CME
+CMB sm 1 tm 4 m initialize(1)
+CME
+CMB sm 1 tm 6 m initialize(1)
+CM id 14 tid 14 eid 14 etid 14 c omnetpp::cMessage n connect pe -1
+BS id 14 tid 14 eid 14 etid 14 c omnetpp::cMessage n connect sm 6 st 0 am 6 at 0 pe 0
+ES id 14 tid 14 eid 14 etid 14 c omnetpp::cMessage n connect sm 6 st 0 am 6 at 0 pe 0
+CM id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n step pe -1
+BS id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n step sm 6 st 0 am 6 at 1 pe 0
+ES id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n step sm 6 st 0 am 6 at 1 pe 0
+CME
+CMB sm 1 tm 9 m initialize(1)
+CMB sm 9 tm 13 m ""
+CME
+BS id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n "beacon evt" sm 9 st 0 am 9 at 0.84426574409 pe 0
+ES id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n "beacon evt" sm 9 st 0 am 9 at 0.84426574409 pe 0
+CME
+CMB sm 1 tm 12 m initialize(1)
+CME
+CMB sm 1 tm 13 m initialize(1)
+CME
+CMB sm 1 tm 11 m initialize(1)
+CMB sm 11 tm 9 m ""
+CME
+MDC id 8 d p=2000.00000,140;i=veins/sign/yellowdiamond;is=vs
+MDC id 8 d p=2000.00000,2000.00000;i=veins/sign/yellowdiamond;is=vs
+CME
+
+SE e 0 c -1 m ""

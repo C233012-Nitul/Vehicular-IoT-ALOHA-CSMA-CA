@@ -81,3 +81,29 @@ subprojects/veins_testsims/sim/**/.qtenvrc
 subprojects/veins_testsims/sim/**/.cmdenv-log
 subprojects/veins_testsims/sim/**/valgrind.out
 subprojects/veins_testsims/opp_tests/**/work
+
+# Additional local development files
+.settings/
+.csettings/
+.qtenvrc
+*.tmp
+*.bak
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated scripts Makefile
+src/scripts/Makefile
+
+# Additional compiled artifacts
+*.obj
+*.pdb
+*.ilk
+
+# OMNeT++ generated build files
+src/Makefile.*
+src/*.def
+src/*.dll.a

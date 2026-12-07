@@ -1,0 +1,455 @@
+file 729790 1796643491                                          
+version 3
+run CSMA_DataCollection-0-20261207-17:33:05-18076
+attr configname CSMA_DataCollection
+attr datetime 20261207-17:33:05
+attr datetimef 20261207-173305
+attr experiment CSMA_DataCollection
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network VeinsResearchScenario
+attr processid 18076
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config image-path ../../../images
+config extends Default
+config sim-time-limit 200s
+config **.scalar-recording true
+config **.vector-recording true
+config record-eventlog true
+config cmdenv-express-mode true
+config cmdenv-autoflush true
+config cmdenv-status-frequency 1s
+config **.cmdenv-log-level info
+config image-path ../../images
+config network VeinsResearchScenario
+config debug-on-errors true
+config print-undisposed true
+config sim-time-limit 200s
+config **.scalar-recording true
+config **.vector-recording true
+config record-eventlog true
+config *.playgroundSizeX 2500m
+config *.playgroundSizeY 2500m
+config *.playgroundSizeZ 50m
+config *.annotations.draw true
+config *.obstacles.obstacles "xmldoc(\"config.xml\", \"//AnalogueModel[@type='SimpleObstacleShadowing']/obstacles\")"
+config *.manager.updateInterval 1s
+config *.manager.host "\"localhost\""
+config *.manager.port 9999
+config *.manager.autoShutdown true
+config *.manager.launchConfig "xmldoc(\"erlangen.launchd.xml\")"
+config *.manager.trafficLightModuleType "\"org.car2x.veins.nodes.TrafficLight\""
+config *.tls[*].mobility.x 0
+config *.tls[*].mobility.y 0
+config *.tls[*].mobility.z 3
+config *.tls[*].applType "\"org.car2x.veins.modules.application.traci.TraCIDemoTrafficLightApp\""
+config *.tls[*].logicType "\"org.car2x.veins.modules.world.traci.trafficLight.logics.TraCITrafficLightSimpleLogic\""
+config *.rsu[0].mobility.x 2000
+config *.rsu[0].mobility.y 2000
+config *.rsu[0].mobility.z 3
+config *.rsu[*].applType "\"TraCIDemoRSU11p\""
+config *.rsu[*].appl.headerLength "80 bit"
+config *.rsu[*].appl.sendBeacons false
+config *.rsu[*].appl.dataOnSch false
+config *.rsu[*].appl.beaconInterval 1s
+config *.rsu[*].appl.beaconUserPriority 7
+config *.rsu[*].appl.dataUserPriority 5
+config *.rsu[*].nic.phy80211p.antennaOffsetZ "0 m"
+config *.connectionManager.sendDirect true
+config *.connectionManager.maxInterfDist 2600m
+config *.connectionManager.drawMaxIntfDist false
+config **.nic.mac1609_4.useServiceChannel false
+config **.nic.mac1609_4.txPower 20mW
+config **.nic.mac1609_4.bitrate 6Mbps
+config **.nic.phy80211p.minPowerLevel -110dBm
+config **.nic.phy80211p.useNoiseFloor true
+config **.nic.phy80211p.noiseFloor -98dBm
+config **.nic.phy80211p.decider "xmldoc(\"config.xml\")"
+config **.nic.phy80211p.analogueModels "xmldoc(\"config.xml\")"
+config **.nic.phy80211p.usePropagationDelay true
+config **.nic.phy80211p.antenna "xmldoc(\"antenna.xml\", \"/root/Antenna[@id='monopole']\")"
+config *.node[*].applType "\"TraCIDemo11p\""
+config *.node[*].appl.headerLength "80 bit"
+config *.node[*].appl.sendBeacons false
+config *.node[*].appl.dataOnSch false
+config *.node[*].appl.beaconInterval 1s
+config *.node[*].veinsmobility.x 0
+config *.node[*].veinsmobility.y 0
+config *.node[*].veinsmobility.z 0
+config *.node[*].veinsmobility.setHostSpeed false
+config *.node[*].nic.phy80211p.antennaOffsetY "0 m"
+config *.node[*].nic.phy80211p.antennaOffsetZ "1.895 m"
+config *.node[*0].veinsmobility.accidentCount 1
+config *.node[*0].veinsmobility.accidentStart 73s
+config *.node[*0].veinsmobility.accidentDuration 50s
+
+vector 0 VeinsResearchScenario.rsu[0].nic.phy80211p RadioState ETV
+vector 1 VeinsResearchScenario.rsu[0].nic.phy80211p RadioChannel ETV
+vector 2 VeinsResearchScenario.node[0].nic.phy80211p RadioState ETV
+vector 3 VeinsResearchScenario.node[0].nic.phy80211p RadioChannel ETV
+vector 4 VeinsResearchScenario.manager posx ETV
+vector 5 VeinsResearchScenario.manager posy ETV
+vector 6 VeinsResearchScenario.manager speed ETV
+vector 7 VeinsResearchScenario.manager acceleration ETV
+vector 8 VeinsResearchScenario.manager co2emission ETV
+vector 9 VeinsResearchScenario.node[1].nic.phy80211p RadioState ETV
+vector 10 VeinsResearchScenario.node[1].nic.phy80211p RadioChannel ETV
+vector 11 VeinsResearchScenario.manager posx ETV
+vector 12 VeinsResearchScenario.manager posy ETV
+vector 13 VeinsResearchScenario.manager speed ETV
+vector 14 VeinsResearchScenario.manager acceleration ETV
+vector 15 VeinsResearchScenario.manager co2emission ETV
+vector 16 VeinsResearchScenario.node[2].nic.phy80211p RadioState ETV
+vector 17 VeinsResearchScenario.node[2].nic.phy80211p RadioChannel ETV
+vector 18 VeinsResearchScenario.manager posx ETV
+vector 19 VeinsResearchScenario.manager posy ETV
+vector 20 VeinsResearchScenario.manager speed ETV
+vector 21 VeinsResearchScenario.manager acceleration ETV
+vector 22 VeinsResearchScenario.manager co2emission ETV
+vector 23 VeinsResearchScenario.node[3].nic.phy80211p RadioState ETV
+vector 24 VeinsResearchScenario.node[3].nic.phy80211p RadioChannel ETV
+vector 25 VeinsResearchScenario.manager posx ETV
+vector 26 VeinsResearchScenario.manager posy ETV
+vector 27 VeinsResearchScenario.manager speed ETV
+vector 28 VeinsResearchScenario.manager acceleration ETV
+vector 29 VeinsResearchScenario.manager co2emission ETV
+vector 30 VeinsResearchScenario.node[4].nic.phy80211p RadioState ETV
+vector 31 VeinsResearchScenario.node[4].nic.phy80211p RadioChannel ETV
+vector 32 VeinsResearchScenario.manager posx ETV
+vector 33 VeinsResearchScenario.manager posy ETV
+vector 34 VeinsResearchScenario.manager speed ETV
+vector 35 VeinsResearchScenario.manager acceleration ETV
+vector 36 VeinsResearchScenario.manager co2emission ETV
+vector 37 VeinsResearchScenario.node[5].nic.phy80211p RadioState ETV
+vector 38 VeinsResearchScenario.node[5].nic.phy80211p RadioChannel ETV
+vector 39 VeinsResearchScenario.manager posx ETV
+vector 40 VeinsResearchScenario.manager posy ETV
+vector 41 VeinsResearchScenario.manager speed ETV
+vector 42 VeinsResearchScenario.manager acceleration ETV
+vector 43 VeinsResearchScenario.manager co2emission ETV
+vector 44 VeinsResearchScenario.node[6].nic.phy80211p RadioState ETV
+vector 45 VeinsResearchScenario.node[6].nic.phy80211p RadioChannel ETV
+vector 46 VeinsResearchScenario.manager posx ETV
+vector 47 VeinsResearchScenario.manager posy ETV
+vector 48 VeinsResearchScenario.manager speed ETV
+vector 49 VeinsResearchScenario.manager acceleration ETV
+vector 50 VeinsResearchScenario.manager co2emission ETV
+vector 51 VeinsResearchScenario.node[7].nic.phy80211p RadioState ETV
+vector 52 VeinsResearchScenario.node[7].nic.phy80211p RadioChannel ETV
+vector 53 VeinsResearchScenario.manager posx ETV
+vector 54 VeinsResearchScenario.manager posy ETV
+vector 55 VeinsResearchScenario.manager speed ETV
+vector 56 VeinsResearchScenario.manager acceleration ETV
+vector 57 VeinsResearchScenario.manager co2emission ETV
+vector 58 VeinsResearchScenario.node[8].nic.phy80211p RadioState ETV
+vector 59 VeinsResearchScenario.node[8].nic.phy80211p RadioChannel ETV
+vector 60 VeinsResearchScenario.manager posx ETV
+vector 61 VeinsResearchScenario.manager posy ETV
+vector 62 VeinsResearchScenario.manager speed ETV
+vector 63 VeinsResearchScenario.manager acceleration ETV
+vector 64 VeinsResearchScenario.manager co2emission ETV
+vector 65 VeinsResearchScenario.node[9].nic.phy80211p RadioState ETV
+vector 66 VeinsResearchScenario.node[9].nic.phy80211p RadioChannel ETV
+vector 67 VeinsResearchScenario.manager posx ETV
+vector 68 VeinsResearchScenario.manager posy ETV
+vector 69 VeinsResearchScenario.manager speed ETV
+vector 70 VeinsResearchScenario.manager acceleration ETV
+vector 71 VeinsResearchScenario.manager co2emission ETV
+vector 72 VeinsResearchScenario.node[10].nic.phy80211p RadioState ETV
+vector 73 VeinsResearchScenario.node[10].nic.phy80211p RadioChannel ETV
+vector 74 VeinsResearchScenario.manager posx ETV
+vector 75 VeinsResearchScenario.manager posy ETV
+vector 76 VeinsResearchScenario.manager speed ETV
+vector 77 VeinsResearchScenario.manager acceleration ETV
+vector 78 VeinsResearchScenario.manager co2emission ETV
+vector 79 VeinsResearchScenario.node[11].nic.phy80211p RadioState ETV
+vector 80 VeinsResearchScenario.node[11].nic.phy80211p RadioChannel ETV
+vector 81 VeinsResearchScenario.manager posx ETV
+vector 82 VeinsResearchScenario.manager posy ETV
+vector 83 VeinsResearchScenario.manager speed ETV
+vector 84 VeinsResearchScenario.manager acceleration ETV
+vector 85 VeinsResearchScenario.manager co2emission ETV
+vector 86 VeinsResearchScenario.node[12].nic.phy80211p RadioState ETV
+vector 87 VeinsResearchScenario.node[12].nic.phy80211p RadioChannel ETV
+vector 88 VeinsResearchScenario.manager posx ETV
+vector 89 VeinsResearchScenario.manager posy ETV
+vector 90 VeinsResearchScenario.manager speed ETV
+vector 91 VeinsResearchScenario.manager acceleration ETV
+vector 92 VeinsResearchScenario.manager co2emission ETV
+vector 93 VeinsResearchScenario.node[13].nic.phy80211p RadioState ETV
+vector 94 VeinsResearchScenario.node[13].nic.phy80211p RadioChannel ETV
+vector 95 VeinsResearchScenario.manager posx ETV
+vector 96 VeinsResearchScenario.manager posy ETV
+vector 97 VeinsResearchScenario.manager speed ETV
+vector 98 VeinsResearchScenario.manager acceleration ETV
+vector 99 VeinsResearchScenario.manager co2emission ETV
+vector 100 VeinsResearchScenario.node[14].nic.phy80211p RadioState ETV
+vector 101 VeinsResearchScenario.node[14].nic.phy80211p RadioChannel ETV
+vector 102 VeinsResearchScenario.manager posx ETV
+vector 103 VeinsResearchScenario.manager posy ETV
+vector 104 VeinsResearchScenario.manager speed ETV
+vector 105 VeinsResearchScenario.manager acceleration ETV
+vector 106 VeinsResearchScenario.manager co2emission ETV
+vector 107 VeinsResearchScenario.node[15].nic.phy80211p RadioState ETV
+vector 108 VeinsResearchScenario.node[15].nic.phy80211p RadioChannel ETV
+vector 109 VeinsResearchScenario.manager posx ETV
+vector 110 VeinsResearchScenario.manager posy ETV
+vector 111 VeinsResearchScenario.manager speed ETV
+vector 112 VeinsResearchScenario.manager acceleration ETV
+vector 113 VeinsResearchScenario.manager co2emission ETV
+vector 114 VeinsResearchScenario.node[16].nic.phy80211p RadioState ETV
+vector 115 VeinsResearchScenario.node[16].nic.phy80211p RadioChannel ETV
+vector 116 VeinsResearchScenario.manager posx ETV
+vector 117 VeinsResearchScenario.manager posy ETV
+vector 118 VeinsResearchScenario.manager speed ETV
+vector 119 VeinsResearchScenario.manager acceleration ETV
+vector 120 VeinsResearchScenario.manager co2emission ETV
+vector 121 VeinsResearchScenario.node[17].nic.phy80211p RadioState ETV
+vector 122 VeinsResearchScenario.node[17].nic.phy80211p RadioChannel ETV
+vector 123 VeinsResearchScenario.manager posx ETV
+vector 124 VeinsResearchScenario.manager posy ETV
+vector 125 VeinsResearchScenario.manager speed ETV
+vector 126 VeinsResearchScenario.manager acceleration ETV
+vector 127 VeinsResearchScenario.manager co2emission ETV
+vector 128 VeinsResearchScenario.node[18].nic.phy80211p RadioState ETV
+vector 129 VeinsResearchScenario.node[18].nic.phy80211p RadioChannel ETV
+vector 130 VeinsResearchScenario.manager posx ETV
+vector 131 VeinsResearchScenario.manager posy ETV
+vector 132 VeinsResearchScenario.manager speed ETV
+vector 133 VeinsResearchScenario.manager acceleration ETV
+vector 134 VeinsResearchScenario.manager co2emission ETV
+vector 135 VeinsResearchScenario.node[19].nic.phy80211p RadioState ETV
+vector 136 VeinsResearchScenario.node[19].nic.phy80211p RadioChannel ETV
+vector 137 VeinsResearchScenario.manager posx ETV
+vector 138 VeinsResearchScenario.manager posy ETV
+vector 139 VeinsResearchScenario.manager speed ETV
+vector 140 VeinsResearchScenario.manager acceleration ETV
+vector 141 VeinsResearchScenario.manager co2emission ETV
+vector 142 VeinsResearchScenario.node[20].nic.phy80211p RadioState ETV
+vector 143 VeinsResearchScenario.node[20].nic.phy80211p RadioChannel ETV
+vector 144 VeinsResearchScenario.manager posx ETV
+vector 145 VeinsResearchScenario.manager posy ETV
+vector 146 VeinsResearchScenario.manager speed ETV
+vector 147 VeinsResearchScenario.manager acceleration ETV
+vector 148 VeinsResearchScenario.manager co2emission ETV
+vector 149 VeinsResearchScenario.node[21].nic.phy80211p RadioState ETV
+vector 150 VeinsResearchScenario.node[21].nic.phy80211p RadioChannel ETV
+vector 151 VeinsResearchScenario.manager posx ETV
+vector 152 VeinsResearchScenario.manager posy ETV
+vector 153 VeinsResearchScenario.manager speed ETV
+vector 154 VeinsResearchScenario.manager acceleration ETV
+vector 155 VeinsResearchScenario.manager co2emission ETV
+vector 156 VeinsResearchScenario.node[22].nic.phy80211p RadioState ETV
+vector 157 VeinsResearchScenario.node[22].nic.phy80211p RadioChannel ETV
+vector 158 VeinsResearchScenario.manager posx ETV
+vector 159 VeinsResearchScenario.manager posy ETV
+vector 160 VeinsResearchScenario.manager speed ETV
+vector 161 VeinsResearchScenario.manager acceleration ETV
+vector 162 VeinsResearchScenario.manager co2emission ETV
+vector 163 VeinsResearchScenario.node[23].nic.phy80211p RadioState ETV
+vector 164 VeinsResearchScenario.node[23].nic.phy80211p RadioChannel ETV
+vector 165 VeinsResearchScenario.manager posx ETV
+vector 166 VeinsResearchScenario.manager posy ETV
+vector 167 VeinsResearchScenario.manager speed ETV
+vector 168 VeinsResearchScenario.manager acceleration ETV
+vector 169 VeinsResearchScenario.manager co2emission ETV
+vector 170 VeinsResearchScenario.node[24].nic.phy80211p RadioState ETV
+vector 171 VeinsResearchScenario.node[24].nic.phy80211p RadioChannel ETV
+vector 172 VeinsResearchScenario.manager posx ETV
+vector 173 VeinsResearchScenario.manager posy ETV
+vector 174 VeinsResearchScenario.manager speed ETV
+vector 175 VeinsResearchScenario.manager acceleration ETV
+vector 176 VeinsResearchScenario.manager co2emission ETV
+vector 177 VeinsResearchScenario.node[25].nic.phy80211p RadioState ETV
+vector 178 VeinsResearchScenario.node[25].nic.phy80211p RadioChannel ETV
+vector 179 VeinsResearchScenario.manager posx ETV
+vector 180 VeinsResearchScenario.manager posy ETV
+vector 181 VeinsResearchScenario.manager speed ETV
+vector 182 VeinsResearchScenario.manager acceleration ETV
+vector 183 VeinsResearchScenario.manager co2emission ETV
+vector 184 VeinsResearchScenario.node[26].nic.phy80211p RadioState ETV
+vector 185 VeinsResearchScenario.node[26].nic.phy80211p RadioChannel ETV
+vector 186 VeinsResearchScenario.manager posx ETV
+vector 187 VeinsResearchScenario.manager posy ETV
+vector 188 VeinsResearchScenario.manager speed ETV
+vector 189 VeinsResearchScenario.manager acceleration ETV
+vector 190 VeinsResearchScenario.manager co2emission ETV
+vector 191 VeinsResearchScenario.node[27].nic.phy80211p RadioState ETV
+vector 192 VeinsResearchScenario.node[27].nic.phy80211p RadioChannel ETV
+vector 193 VeinsResearchScenario.manager posx ETV
+vector 194 VeinsResearchScenario.manager posy ETV
+vector 195 VeinsResearchScenario.manager speed ETV
+vector 196 VeinsResearchScenario.manager acceleration ETV
+vector 197 VeinsResearchScenario.manager co2emission ETV
+vector 198 VeinsResearchScenario.node[28].nic.phy80211p RadioState ETV
+vector 199 VeinsResearchScenario.node[28].nic.phy80211p RadioChannel ETV
+vector 200 VeinsResearchScenario.manager posx ETV
+vector 201 VeinsResearchScenario.manager posy ETV
+vector 202 VeinsResearchScenario.manager speed ETV
+vector 203 VeinsResearchScenario.manager acceleration ETV
+vector 204 VeinsResearchScenario.manager co2emission ETV
+vector 205 VeinsResearchScenario.node[29].nic.phy80211p RadioState ETV
+vector 206 VeinsResearchScenario.node[29].nic.phy80211p RadioChannel ETV
+vector 207 VeinsResearchScenario.manager posx ETV
+vector 208 VeinsResearchScenario.manager posy ETV
+vector 209 VeinsResearchScenario.manager speed ETV
+vector 210 VeinsResearchScenario.manager acceleration ETV
+vector 211 VeinsResearchScenario.manager co2emission ETV
+4	16149 5806 2 6144 1 200 200 1389.5223238243489 2450.624800178339 418037.32306278136 891218069.0054694
+5	21955 5822 2 6144 1 200 200 1382.141086127609 2120.936054006219 374814.70579038654 712542487.1927258
+6	27777 5018 3 6144 2 200 199 0 13.9998150661611 1976.2355478639581 26809.4542525204
+7	32795 5290 4 6144 3 200 198 -4.500000000000002 2.2219942613751935 9.7742028066184 138.58738821480821
+8	38085 5092 4 6144 3 200 198 0.973 8.90236571580114 408.5841126183264 1214.2400742523375
+11	43177 5932 5 6144 4 200 197 1402.15674571821 2450.4780716181267 412535.01655540394 880922497.8752824
+12	49109 5940 5 6144 4 200 197 1389.8377903560176 2120.5707901427522 369596.43813067395 703176578.9081703
+13	55049 5410 6 6144 5 200 196 0 13.999179182527588 1962.2175599969228 26501.73990790408
+14	60459 5685 7 6144 6 200 195 -4.460832498187672 2.036021173836197 9.849405321732675 109.17784231789847
+15	66144 5327 7 6144 6 200 195 0.973 8.445527651746646 402.4892025582793 1169.7119572831082
+18	71471 5890 8 6144 7 200 194 1417.2623216564534 2450.659299592022 407223.67331937584 871227200.0310862
+19	77361 5892 8 6144 7 200 194 1393.3147024111822 2120.959153960459 364125.30724351946 692985085.6455351
+20	83253 5397 9 6144 8 200 193 0 13.999785439737607 1947.1131778256104 26266.059215217363
+21	88650 5697 10 6144 9 200 192 -4.4396565649489705 2.142369161159726 10.009020010093995 104.60450927224583
+22	94347 5291 10 6144 9 200 192 0.973 8.24698062359144 398.4464004371054 1169.822617628939
+25	99638 5781 11 6144 10 200 191 1429.5470719848527 2450.5176811376587 401601.32158957387 860428525.3354268
+26	105419 5801 11 6144 10 200 191 1402.7512252237648 2120.8986214799806 358995.24275027495 683948257.9948589
+27	111220 5382 12 6144 11 200 190 0 13.999869057706091 1931.415029985226 26045.06074694693
+28	116602 5647 13 6144 12 200 189 -4.451643895499648 2.1600366940721845 9.900381247597313 106.82740758542573
+29	122249 5227 13 6144 12 200 189 0.973 9.077160337035862 395.10823972781236 1185.1657574140866
+32	127476 5728 14 6144 13 200 188 1448.162026822567 2450.264325636672 396814.24066352064 852998818.2182237
+33	133204 5712 14 6144 13 200 188 1407.8826679838821 2120.7890396183357 352846.70647197496 671170178.9559616
+34	138916 5346 15 6144 14 200 187 0 13.999156328383833 1913.3325946394439 25512.341333641158
+35	144262 5612 16 6144 15 200 186 -3.04381566713663 2.2053875824948745 9.862796614355085 98.25432694165681
+36	149874 5207 16 6144 15 200 186 0.973 8.965460294977547 386.40980815649795 1112.4355552944721
+39	155081 5607 17 6144 16 200 185 1465.4361779197352 2450.228851996246 391384.2661090875 842772224.2751347
+40	160688 5640 17 6144 16 200 185 1419.948153745383 2120.7769512711093 348198.31279813126 663911646.9529827
+41	166328 5303 18 6144 17 200 184 0 13.999107769124675 1892.2463444763587 25324.377101054633
+42	171631 5565 19 6144 18 200 183 -2.7630811355828886 2.2240570376068334 9.874469927930893 96.87396045206019
+43	177196 5115 19 6144 18 200 183 0.973 8.853043432196587 385.6061419779471 1168.535739467528
+46	182311 5548 20 6144 19 200 182 1481.5428136093542 2450.4290832726983 386066.2734944961 833105644.6064854
+47	187859 5542 20 6144 19 200 182 1431.2988361576572 2120.8571727061644 342845.6649589222 654091848.4612179
+48	193401 5261 21 6144 20 200 181 0 13.999475875417701 1872.1680835216814 24977.626244691506
+49	198662 5530 22 6144 21 200 180 -4.4999999999999964 2.3340953728370337 9.874831635533754 103.74679472058673
+50	204192 5099 22 6144 21 200 180 0.973 8.138562743370693 380.6343425722436 1124.703321860392
+53	209291 5436 23 6144 22 200 179 1498.9789338661358 2450.4257008880377 382059.4007303341 829412112.5214609
+54	214727 5472 23 6144 22 200 179 1443.5864340979606 2120.66853983514 335888.9228286771 638127485.2950317
+55	220199 5281 24 6144 23 200 178 0 13.999889892975334 1850.4684245760554 23796.913859267148
+56	225480 5555 25 6144 24 200 177 -4.090266431131856 2.248562190420924 9.899728283661304 95.81018147250019
+57	231035 5127 25 6144 24 200 177 0.973 7.779519833747262 368.50003868684337 1016.4463833275306
+60	236162 5359 26 6144 25 200 176 1516.6732233477524 2450.333184652147 376459.69227120257 818439272.2911681
+61	241521 5385 26 6144 25 200 176 1457.9815028067678 2120.8352207401767 331425.64461715426 631608234.7780808
+62	246906 5217 27 6144 26 200 175 0 13.995163607830182 1827.5563650027375 23613.215021726588
+63	252123 5491 28 6144 27 200 174 -2.5327374308897976 2.211475505332926 9.87278320113245 92.56270001369964
+64	257614 4928 28 6144 27 200 174 0.973 8.333680562919588 368.4463025556148 1119.6012372775483
+67	262542 5282 29 6144 28 200 173 1533.381629881449 2450.5456380535616 370804.3510651784 807284071.314932
+68	267824 5289 29 6144 28 200 173 1472.4343643207103 2120.7381428563967 326836.9000555258 624663941.4381769
+69	273113 5185 30 6144 29 200 172 0 13.994955551128369 1805.530076251302 23474.412091161266
+70	278298 5446 31 6144 30 200 171 -2.0639267666338847 2.241401846345979 10.06949559321119 86.26905108428363
+71	283744 4871 31 6144 30 200 171 0.973 8.528253077915018 364.80589046965673 1116.6904393548548
+74	288615 5159 32 6144 31 200 170 1766.0301152290776 2450.4185123160714 376982.2426862458 841623020.9667919
+75	293774 5218 32 6144 31 200 170 1578.4486005865037 2120.709696901031 333351.10626068246 658673933.6391565
+76	298992 4344 33 6144 32 200 169 0 13.999905188144185 1480.4237230484057 19280.75619000904
+77	303336 4523 34 6144 33 200 168 -3.9942017034752157 2.3470095782775338 9.724348070344126 133.66305184033016
+78	307859 4311 34 6144 33 200 168 0.973 8.178453451742397 350.07968206985726 1173.4943265328504
+81	312170 5124 35 6144 34 200 167 1782.4867102649296 2450.237575950334 371095.7135957264 829872324.5565842
+82	317294 5127 35 6144 34 200 167 1578.4356359941885 2120.7802987471223 327851.0657260027 648560162.6664982
+83	322421 4516 36 6144 35 200 166 0 13.997592851426452 1457.9388845867493 19039.23924358335
+84	326937 4733 37 6144 36 200 165 -3.7795119519132605 2.4266907445853523 10.062917133866538 110.87657953046889
+85	331670 4399 37 6144 36 200 165 0.973 8.541492989590509 339.0964623280446 1084.434383733598
+88	336069 5000 38 6144 37 200 164 2139.1429322499316 2453.4851421545027 386475.25531839347 912407729.0363398
+89	341069 5047 38 6144 37 200 164 1151.2680673487484 2080.890505639836 260412.6438208418 424931258.43382597
+90	346116 4966 39 6144 38 200 163 3.9219617499205546 13.999427454876713 1678.0498223346049 19384.130502698586
+91	351082 5296 40 6144 39 200 162 -4.48414793788805 2.0058825876680206 2.524774422741668 71.9282835522002
+92	356378 4851 40 6144 39 200 162 0.973 8.333780967531311 316.96452497870547 820.6873871025479
+95	361229 4922 41 6144 40 200 161 2144.935871138703 2453.906564279925 379803.97092219885 897539855.7593181
+96	366151 4963 41 6144 40 200 161 1161.1223317431286 2081.7727440875024 256510.3773239199 419745392.96757555
+97	371114 4885 42 6144 41 200 160 4.016138518175514 13.997940496169031 1665.9394503083636 19406.37601128124
+98	375999 5204 43 6144 42 200 159 -2.5259355241410226 2.0991311802179524 2.3371348353951893 52.501645734553755
+99	381203 4707 43 6144 42 200 159 0.973 7.921643495808239 311.2888554907998 820.363777172767
+102	385910 4994 44 6144 43 200 158 2150.709140217514 2453.572980832658 373090.07095073385 882473310.9896624
+103	390904 5032 44 6144 43 200 158 1170.9431361770257 2079.7815912375227 252588.1189585477 414507030.84980744
+104	395936 4954 45 6144 44 200 157 3.999296297905683 13.99937890052097 1655.5401330230557 19475.41933470934
+105	400890 5266 46 6144 45 200 156 -3.8744902804939523 2.1025782027747457 2.318815027689799 60.6110794332276
+106	406156 4801 46 6144 45 200 156 0.973 8.848956924576367 309.05784218364033 850.5839529160472
+109	410957 4915 47 6144 46 200 155 2156.468066129135 2453.461584890727 366400.6405239939 867526556.7524378
+110	415872 4931 47 6144 46 200 155 1180.739541706629 2081.212862526998 248738.97443199623 409505243.8051392
+111	420803 4867 48 6144 47 200 154 4.1510441398273805 13.99912420088658 1644.4778592766686 19491.85139817156
+112	425670 5164 49 6144 48 200 153 -4.439424862341635 2.0949775185598973 2.1666281370657607 69.09284461041979
+113	430834 4711 49 6144 48 200 153 0.973 8.099633132953214 306.1417645167956 836.5752177694088
+116	435545 4812 50 6144 49 200 152 2162.056012388086 2453.604675293318 359735.4773911878 852698228.7548152
+117	440357 4838 50 6144 49 200 152 1190.6146176774055 2079.3236594116315 244929.48558642808 404630106.9807941
+118	445195 4774 51 6144 50 200 151 3.8447853377256975 13.99812692155363 1632.6291620286368 19490.31414864778
+119	449969 5070 52 6144 51 200 150 -4.467785977983039 2.0782824519230036 2.394193839842607 72.30755038007028
+120	455039 4624 52 6144 51 200 150 0.973 8.616136222309734 301.793082831147 817.135086616771
+123	459663 4730 53 6144 52 200 149 2255.434882125701 2453.50670870021 357980.6571640376 860521149.3199356
+124	464393 4762 53 6144 52 200 149 1337.720626918599 2079.712097549811 251084.00113866758 429871021.3494417
+125	469155 4701 54 6144 53 200 148 3.869878615806186 12.071378117849246 1457.822503417776 15409.731331368208
+126	473856 5011 55 6144 54 200 147 -3.0427667735825636 2.1075876856176166 2.1082654854748717 40.59134247125079
+127	478867 4648 55 6144 54 200 147 0.973 7.008167931648703 270.55556397146125 592.2887156938793
+130	483515 4636 56 6144 55 200 146 2262.661258557928 2453.8858850202523 351103.7943577486 844752599.6526152
+131	488151 4674 56 6144 55 200 146 1346.1802731668577 2083.100720421411 246660.3385717934 423263429.41717046
+132	492825 4620 57 6144 56 200 145 4.070023680753195 13.050162045497133 1446.4970175351373 15492.559615758993
+133	497445 4889 58 6144 57 200 144 -2.251858722990711 2.2792685258411787 1.8576433452761814 45.86178706422081
+134	502334 4428 58 6144 57 200 144 0.973 7.938368111168341 268.9433179639473 685.8820052839794
+137	506762 4554 59 6144 58 200 143 2269.8577608249616 2453.60215087689 344231.11983969226 829005333.9039361
+138	511316 4582 59 6144 58 200 143 1354.6049468582496 2081.2404793305323 242133.0089989798 416316194.24601
+139	515898 4526 60 6144 59 200 142 3.8447639940611524 13.958809817390323 1435.357959287139 15625.22176909889
+140	520424 4772 61 6144 60 200 141 -2.4490316875550233 2.1769276289176185 2.1218303174447777 49.06790801284323
+141	525196 4235 61 6144 60 200 141 0.973 7.59972178787223 266.8456847730354 720.8004464670381
+144	529431 4483 62 6144 61 200 140 2334.22783715243 2453.7742450016085 340961.7692015703 830488225.8718996
+145	533914 4507 62 6144 61 200 140 1578.4478435991332 2081.7440568814054 256058.57210326195 470247770.4289927
+146	538421 3651 63 6144 62 200 139 0 13.982406666476745 1059.1439957907749 12910.62775336677
+147	542072 3788 64 6144 63 200 138 -4.500000000000002 2.3754917376920774 9.961546927724418 124.16020248262821
+148	545860 3657 64 6144 63 200 138 0.973 8.166730419248328 272.6309574581408 916.4818448968269
+151	549517 4383 65 6144 64 200 137 1880.9274387442274 2439.316382995923 310619.85144339595 707404926.0345125
+152	553900 4409 65 6144 64 200 137 1096.78946963232 1749.2326750140637 190950.5612291731 272192033.65987164
+153	558309 4312 66 6144 65 200 136 4.284298755774385 13.988288916822057 1302.6810364507053 13520.38366166132
+154	562621 4594 67 6144 66 200 135 -3.0055090464510616 2.2350418561953083 7.899298578829589 71.73811357398185
+155	567215 4235 67 6144 66 200 135 0.973 8.174990810699507 275.74166006938793 795.7955655773151
+158	571450 4280 68 6144 67 200 134 1666.959932343685 2438.4699943164596 295441.1669733521 657502092.7232921
+159	575730 4315 68 6144 67 200 134 1096.0233646091074 1700.996402782388 181321.6226950921 251055650.08230183
+160	580045 4215 69 6144 68 200 133 4.18322334168253 13.989758677170611 1423.6954155167953 16271.052825598392
+161	584260 4482 70 6144 69 200 132 -3.3156287156141655 2.1458663539285734 9.754750242038508 83.16211576699104
+162	588742 4106 70 6144 69 200 132 0.973 8.388544243742906 292.53845539769196 963.470335453645
+165	592848 4190 71 6144 70 200 131 2084.0053541824454 2438.3611926354934 301016.4638320046 693229785.7649748
+166	597038 4215 71 6144 70 200 131 1095.9950192375109 1701.0920543018728 184853.6646191841 265306267.988756
+167	601253 4125 72 6144 71 200 130 4.08595934198793 12.482105960318115 1000.6297552567189 8411.37750498709
+168	605378 4407 73 6144 72 200 129 -3.106682594833659 2.125292265573515 6.304415970434702 47.27057724997516
+169	609785 4091 73 6144 72 200 129 0.973 7.801179151891993 230.2579992034809 551.6996957233496
+172	613876 4107 74 6144 73 200 128 2097.8171119929757 2438.4280580735067 294448.4901842879 678805614.8021568
+173	617983 4139 74 6144 73 200 128 1096.7708322778344 1701.117312245071 180910.8404449895 259913244.37068966
+174	622122 4033 76 6144 74 200 127 4.073558840209282 13.684696922198954 985.8746603609302 8468.088118362997
+175	626155 4312 77 6144 75 200 126 -2.416282368055821 2.256494498685928 5.840646597900939 48.79177948387074
+176	630467 3896 77 6144 75 200 126 0.973 8.339208384676299 225.0954627550758 628.708396519948
+179	634363 4016 78 6144 76 200 125 2109.6403579735197 2438.4387622991344 287860.2711691726 664296462.8815529
+180	638379 4040 78 6144 76 200 125 1101.0913877878338 1701.0498218461871 176934.4264233755 254404019.95366836
+181	642419 3955 79 6144 77 200 124 4.063524082411572 13.987120267581195 972.1372041318722 8539.092822379722
+182	646374 4207 80 6144 78 200 123 -1.6539430806115405 2.050939301345495 2.9986845309866874 44.54447673559277
+183	650581 3720 80 6144 78 200 123 0.973 8.610211840605862 217.24826768461278 623.6865312476992
+186	654301 3921 81 6144 79 200 122 2115.6468695953954 2438.448282156256 281203.74498621456 649471324.934351
+187	658222 3961 81 6144 79 200 122 1111.3067111317068 1701.088201764971 172946.32831723988 248861540.89310947
+188	662183 3864 82 6144 80 200 121 4.0267229073465165 13.962474865734112 958.3048147331654 8585.547186872675
+189	666047 4110 83 6144 81 200 120 -1.773387856398231 1.929506392356048 2.694316952234936 43.1918415446956
+190	670157 3668 83 6144 81 200 120 0.973 8.487300651430845 215.74240458561806 599.1708245062807
+193	673825 3837 84 6144 82 200 119 2121.596709936508 2438.429515569471 274524.2159840221 634541693.3965894
+194	677662 3876 84 6144 82 200 119 1121.4256531652063 1701.017533985898 169046.39252725895 243619954.74972472
+195	681538 3778 85 6144 83 200 118 3.8169569386457742 13.978950908337719 946.8086406148535 8665.219284584557
+196	685316 4008 86 6144 84 200 117 -2.3663587447601246 2.2841802182164974 2.7915568562102977 51.13809674162073
+197	689324 3603 86 6144 84 200 117 0.973 8.506088418455445 216.23645852732318 633.4281207457736
+200	692927 3755 203 6144 85 200 116 2127.4740424678894 2438.3506380014587 267804.7852385846 619426956.0273349
+201	696682 3784 203 6144 85 200 116 1131.4212805749848 1701.1017397008836 165194.96761667822 238548514.52167535
+202	700466 3688 204 6144 86 200 115 3.792362667982525 13.998642333042808 935.6687833435232 8717.482197218285
+203	704154 3924 2052 6144 87 200 114 -3.618798481880658 2.095893134812357 2.7035975822661635 55.61844769082035
+204	708078 3544 2052 6144 87 200 114 0.973 8.335398219727898 213.14203314790353 617.3390116141895
+207	711622 3667 2053 6144 88 200 113 2133.320598755614 2438.4712206984404 261075.19292210857 604269215.5931197
+208	715289 3686 2053 6144 88 200 113 1141.3645665757358 1701.128588175401 161323.31300237495 233428053.0013171
+209	718975 3587 5400 6144 89 200 112 3.634938556307753 13.995848925285973 923.826292922022 8755.735752664114
+210	722562 3825 5401 6144 90 200 111 -4.131520965126404 2.0824805266107442 2.8997156746504458 57.11639085682438
+211	726387 3401 5401 6144 90 200 111 0.973 9.01595809686127 207.80076729861506 618.541946909145
+

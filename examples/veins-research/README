@@ -1,0 +1,31 @@
+﻿# Vehicular IoT ALOHA and CSMA/CA Research
+
+This directory contains the simulation scenarios and experiment results for:
+
+**Performance Evaluation of ALOHA and CSMA/CA-Based MAC Protocols in High-Mobility Vehicular IoT Networks**
+
+## Project Structure
+
+- `RSUExampleScenario.ned` - Main Veins simulation network.
+- `omnetpp.ini` - Main simulation configurations.
+- `ALOHA.anf` - ALOHA analysis configuration.
+- `CSMA_DataCollection.anf` - CSMA/CA data collection analysis configuration.
+- `experiment_30vehicles/` - 30-vehicle experiment configuration and results.
+- `baseline_backup_5vehicles/` - Backup of the 5-vehicle baseline experiment.
+- `Project_Final_Results/` - Collected final experiment results.
+- `results/` - Main simulation output files.
+
+## Requirements
+
+- OMNeT++ 6.4.0
+- Veins 5.3.1
+- INET 4.7.0
+- SUMO 1.22.0
+
+Start `veins_launchd` before running the simulation. The launcher is available in the Veins `bin` directory.
+
+## Running the Simulation
+
+Open the project in OMNeT++ and run the desired configuration from `omnetpp.ini`.
+
+The `run` script is the standard Veins launcher wrapper.

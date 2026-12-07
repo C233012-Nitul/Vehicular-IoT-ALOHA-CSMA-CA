@@ -1,0 +1,171 @@
+file 142496 1796639426                                          
+version 3
+run ALOHA-0-20261207-16:29:37-17572
+attr configname ALOHA
+attr datetime 20261207-16:29:37
+attr datetimef 20261207-162937
+attr experiment ALOHA
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network VeinsResearchScenario
+attr processid 17572
+attr repetition 0
+attr replication #0
+attr resultdir results
+attr runnumber 0
+attr seedset 0
+config image-path ../../images
+config **.scalar-recording true
+config extends CSMA_DataCollection
+config *.node[*].nicType "\"NicAloha\""
+config *.rsu[*].nicType "\"NicAloha\""
+config *.node[*].nic.alohaMac.txPower 20mW
+config *.rsu[*].nic.alohaMac.txPower 20mW
+config *.node[*].nic.alohaMac.headerLength 0bit
+config *.rsu[*].nic.alohaMac.headerLength 0bit
+config **.nic.phy80211p.minPowerLevel -110dBm
+config **.nic.phy80211p.useNoiseFloor true
+config **.nic.phy80211p.noiseFloor -98dBm
+config **.nic.phy80211p.usePropagationDelay true
+config sim-time-limit 200s
+config **.scalar-recording true
+config **.vector-recording true
+config record-eventlog true
+config extends Default
+config sim-time-limit 200s
+config **.scalar-recording true
+config **.vector-recording true
+config record-eventlog true
+config cmdenv-express-mode true
+config cmdenv-autoflush true
+config cmdenv-status-frequency 1s
+config **.cmdenv-log-level info
+config image-path ../../images
+config network VeinsResearchScenario
+config debug-on-errors true
+config print-undisposed true
+config sim-time-limit 200s
+config **.scalar-recording true
+config **.vector-recording true
+config record-eventlog true
+config *.playgroundSizeX 2500m
+config *.playgroundSizeY 2500m
+config *.playgroundSizeZ 50m
+config *.annotations.draw true
+config *.obstacles.obstacles "xmldoc(\"config.xml\", \"//AnalogueModel[@type='SimpleObstacleShadowing']/obstacles\")"
+config *.manager.updateInterval 1s
+config *.manager.host "\"localhost\""
+config *.manager.port 9999
+config *.manager.autoShutdown true
+config *.manager.launchConfig "xmldoc(\"erlangen.launchd.xml\")"
+config *.manager.trafficLightModuleType "\"org.car2x.veins.nodes.TrafficLight\""
+config *.tls[*].mobility.x 0
+config *.tls[*].mobility.y 0
+config *.tls[*].mobility.z 3
+config *.tls[*].applType "\"org.car2x.veins.modules.application.traci.TraCIDemoTrafficLightApp\""
+config *.tls[*].logicType "\"org.car2x.veins.modules.world.traci.trafficLight.logics.TraCITrafficLightSimpleLogic\""
+config *.rsu[0].mobility.x 2000
+config *.rsu[0].mobility.y 2000
+config *.rsu[0].mobility.z 3
+config *.rsu[*].applType "\"TraCIDemoRSU11p\""
+config *.rsu[*].appl.headerLength "80 bit"
+config *.rsu[*].appl.sendBeacons false
+config *.rsu[*].appl.dataOnSch false
+config *.rsu[*].appl.beaconInterval 1s
+config *.rsu[*].appl.beaconUserPriority 7
+config *.rsu[*].appl.dataUserPriority 5
+config *.rsu[*].nic.phy80211p.antennaOffsetZ "0 m"
+config *.connectionManager.sendDirect true
+config *.connectionManager.maxInterfDist 2600m
+config *.connectionManager.drawMaxIntfDist false
+config **.nic.mac1609_4.useServiceChannel false
+config **.nic.mac1609_4.txPower 20mW
+config **.nic.mac1609_4.bitrate 6Mbps
+config **.nic.phy80211p.minPowerLevel -110dBm
+config **.nic.phy80211p.useNoiseFloor true
+config **.nic.phy80211p.noiseFloor -98dBm
+config **.nic.phy80211p.decider "xmldoc(\"config.xml\")"
+config **.nic.phy80211p.analogueModels "xmldoc(\"config.xml\")"
+config **.nic.phy80211p.usePropagationDelay true
+config **.nic.phy80211p.antenna "xmldoc(\"antenna.xml\", \"/root/Antenna[@id='monopole']\")"
+config *.node[*].applType "\"TraCIDemo11p\""
+config *.node[*].appl.headerLength "80 bit"
+config *.node[*].appl.sendBeacons false
+config *.node[*].appl.dataOnSch false
+config *.node[*].appl.beaconInterval 1s
+config *.node[*].veinsmobility.x 0
+config *.node[*].veinsmobility.y 0
+config *.node[*].veinsmobility.z 0
+config *.node[*].veinsmobility.setHostSpeed false
+config *.node[*].nic.phy80211p.antennaOffsetY "0 m"
+config *.node[*].nic.phy80211p.antennaOffsetZ "1.895 m"
+config *.node[*0].veinsmobility.accidentCount 1
+config *.node[*0].veinsmobility.accidentStart 73s
+config *.node[*0].veinsmobility.accidentDuration 50s
+
+vector 0 VeinsResearchScenario.rsu[0].nic.phy80211p RadioState ETV
+vector 1 VeinsResearchScenario.rsu[0].nic.phy80211p RadioChannel ETV
+vector 2 VeinsResearchScenario.node[0].nic.phy80211p RadioState ETV
+vector 3 VeinsResearchScenario.node[0].nic.phy80211p RadioChannel ETV
+vector 4 VeinsResearchScenario.manager posx ETV
+vector 5 VeinsResearchScenario.manager posy ETV
+vector 6 VeinsResearchScenario.manager speed ETV
+vector 7 VeinsResearchScenario.manager acceleration ETV
+vector 8 VeinsResearchScenario.manager co2emission ETV
+vector 9 VeinsResearchScenario.node[1].nic.phy80211p RadioState ETV
+vector 10 VeinsResearchScenario.node[1].nic.phy80211p RadioChannel ETV
+vector 11 VeinsResearchScenario.manager posx ETV
+vector 12 VeinsResearchScenario.manager posy ETV
+vector 13 VeinsResearchScenario.manager speed ETV
+vector 14 VeinsResearchScenario.manager acceleration ETV
+vector 15 VeinsResearchScenario.manager co2emission ETV
+vector 16 VeinsResearchScenario.node[2].nic.phy80211p RadioState ETV
+vector 17 VeinsResearchScenario.node[2].nic.phy80211p RadioChannel ETV
+vector 18 VeinsResearchScenario.manager posx ETV
+vector 19 VeinsResearchScenario.manager posy ETV
+vector 20 VeinsResearchScenario.manager speed ETV
+vector 21 VeinsResearchScenario.manager acceleration ETV
+vector 22 VeinsResearchScenario.manager co2emission ETV
+vector 23 VeinsResearchScenario.node[3].nic.phy80211p RadioState ETV
+vector 24 VeinsResearchScenario.node[3].nic.phy80211p RadioChannel ETV
+vector 25 VeinsResearchScenario.manager posx ETV
+vector 26 VeinsResearchScenario.manager posy ETV
+vector 27 VeinsResearchScenario.manager speed ETV
+vector 28 VeinsResearchScenario.manager acceleration ETV
+vector 29 VeinsResearchScenario.manager co2emission ETV
+vector 30 VeinsResearchScenario.node[4].nic.phy80211p RadioState ETV
+vector 31 VeinsResearchScenario.node[4].nic.phy80211p RadioChannel ETV
+vector 32 VeinsResearchScenario.manager posx ETV
+vector 33 VeinsResearchScenario.manager posy ETV
+vector 34 VeinsResearchScenario.manager speed ETV
+vector 35 VeinsResearchScenario.manager acceleration ETV
+vector 36 VeinsResearchScenario.manager co2emission ETV
+4	6393 5701 2 480 1 200 200 1389.7382683196338 2450.62492846651 418044.55592993146 891242420.1833898
+5	12094 5754 2 480 1 200 200 1382.210756293498 2120.9425833616406 374821.40103192814 712565232.3964651
+6	17848 4910 3 480 2 200 199 0 13.998502501768526 1975.9685688370644 26803.047113743567
+7	22758 5182 4 480 3 200 198 -4.500000000000002 2.2219942613751935 9.7742028066184 138.55193655993074
+8	27940 4991 4 480 3 200 198 0.973 8.90236571580114 408.5171472001009 1214.3413990119248
+11	32931 5846 5 480 4 200 197 1402.202500998741 2450.4762349874945 412538.5696271397 880935793.8333243
+12	38777 5830 5 480 4 200 197 1389.859362126328 2120.570468674414 369598.85551218037 703185194.7010001
+13	44607 5292 6 480 5 200 196 0 13.998578815588262 1961.7753941515127 26488.863361392414
+14	49899 5564 7 480 6 200 195 -4.460832498187676 2.036021173836197 9.863798985022633 109.50223223547319
+15	55463 5218 7 480 6 200 195 0.973 8.445414222277838 402.707346917522 1171.1398272158497
+18	60681 5765 8 480 7 200 194 1417.4673916372703 2450.656587835285 407238.45462446427 871283093.4969041
+19	66446 5756 8 480 7 200 194 1393.4113846411929 2120.9623304959387 364135.59910768643 693020811.0407822
+20	72202 5279 9 480 8 200 193 0 13.997141638149042 1947.432826500463 26275.30615416382
+21	77481 5568 10 480 9 200 192 -4.439656564948978 2.142369161159726 10.009020010093993 104.47318631406911
+22	83049 5171 10 480 9 200 192 0.973 8.24698062359144 398.44322096802637 1169.3850134688382
+25	88220 5667 11 480 10 200 191 1429.8677620488452 2450.5209289911436 401619.63566616934 860495204.7116246
+26	93887 5701 11 480 10 200 191 1402.9024176634848 2120.90017208457 359010.6882825764 684001665.1875986
+27	99588 5261 12 480 11 200 190 0 13.998921147088986 1931.2439332876622 26041.402524980735
+28	104849 5541 13 480 12 200 189 -4.451643895499646 2.1600366940721845 9.961091215687835 106.62930624281564
+29	110390 5109 13 480 12 200 189 0.973 9.02224267797181 395.33276710275163 1182.9805626587001
+32	115499 5611 14 480 13 200 188 1448.3105316053843 2450.2412775894627 396823.50323011074 853028569.0467042
+33	121110 5593 14 480 13 200 188 1407.9620866775513 2120.7794856783003 352867.57462073956 671246012.7524697
+34	126703 5220 15 480 14 200 187 0 13.999391850768589 1912.2138925446466 25483.958152187723
+35	131923 5486 16 480 15 200 186 -3.0797774601796295 2.307522127197588 9.790027104710372 97.88138230009682
+36	137409 5085 16 480 15 200 186 0.973 8.347749687028262 386.20174308695294 1100.2414038808056
+
